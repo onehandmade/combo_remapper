@@ -1,6 +1,14 @@
 # Combo ReMapper 9.8
 
-**Play and work with fewer keys, fewer fingers and less effort.**
+**Being unable to press five keys at once should not mean being unable to play.**
+
+> Many games assume two quick, precise hands. Mine aren’t, and that says nothing about my right to play.
+>
+> A computer can press keys together, hold them and repeat them. So the barrier is a design choice, not a law of nature.
+>
+> If software can remove it, players shouldn’t have to beg for that option. It should be there from the start.
+>
+> It too often isn’t. We are angry about that, so we built it ourselves.
 
 Combo ReMapper is a remapper for keyboard, mouse and controller input, built for people who have limited use of their hands. One key press can do what normally takes several keys, a held key or a burst of fast repeats. Every game or program gets its own profile, and a built-in cheat sheet reminds you what each key does.
 
@@ -523,7 +531,15 @@ This program was written with the help of AI (Claude, made by Anthropic). Dani c
 
 # Combo ReMapper 9.8 – Magyar
 
-**Játssz és dolgozz kevesebb billentyűvel, kevesebb ujjal és kevesebb erőfeszítéssel.**
+**Attól, hogy valaki nem tud egyszerre öt billentyűt lenyomni, még nem kellene kimaradnia a játékból.**
+
+> Sok játék két gyors, pontos kezet feltételez. Az enyémek nem ilyenek, és ez semmit sem mond arról, van-e jogom játszani.
+>
+> A számítógép képes billentyűket együtt lenyomni, nyomva tartani és ismételni. Az akadály tehát tervezői döntés, nem természeti törvény.
+>
+> Ha egy szoftver el tudja hárítani, a játékosoknak nem kellene könyörögniük érte. Kezdettől ott kellene lennie.
+>
+> Túl gyakran nincs ott. Ez feldühít minket, ezért megépítettük magunk.
 
 A Combo ReMapper egy billentyűzet-, egér- és kontrollerbemenet-átalakító olyan emberek számára, akik korlátozottan tudják használni a kezüket. Egyetlen billentyűleütés elvégezheti azt, amihez általában több billentyű, egy lenyomva tartott billentyű vagy gyors ismétlések sorozata kell. Minden játék vagy program saját profilt kap, és egy beépített puskalap emlékeztet rá, melyik billentyű mit csinál.
 
