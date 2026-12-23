@@ -31,13 +31,19 @@ h3{background:var(--accent);color:#000;display:inline-block;padding:.2rem .8rem;
 section{border-radius:0;border:2px solid var(--accent);border-left-width:10px}
 .btn,button{border-radius:0}
 td{border-color:var(--accent)}
+.mission{box-shadow:0 0 30px var(--accent);border-width:10px}
+.mission h2{font-size:1.4rem}
+.mission p{font-size:clamp(2rem,8vw,3.8rem);line-height:1.15;overflow-wrap:break-word}
+h1{font-size:clamp(2.5rem,10vw,4.5rem)}
+.raw,body.uncensored .clean{display:none}
+body.uncensored .raw{display:inline}
 </style>
 </head>
 <body>
 <main>
-<nav><button onclick="show('en')">English</button> <button onclick="show('hu')">Magyar</button></nav>
+<nav><button onclick="show('en')">English</button> <button onclick="show('hu')">Magyar</button> <button onclick="document.body.classList.toggle('uncensored')">True version (swearing) / Az igazi változat (káromkodással)</button></nav>
 <div lang="en" id="en">
-<div class="mission"><h2>Our rebellion</h2><p>Tear down the walls! Our hands, our rules. We never asked permission, and we never will!</p></div>
+<div class="mission"><h2><span class="clean">Wake up</span><span class="raw">Wake the hell up</span></h2><p><span class="clean">ENOUGH! They locked us out, so we’re kicking the door off its hinges. Our hands. Our rules. Our games!</span><span class="raw">FUCK THEM AND THEIR LAZY, HALF-ASSED DESIGN! They took our money and locked us out. So we’re smashing the fucking door down. Our hands. Our rules. Our games!</span></p></div>
 <header><h1>Combo ReMapper</h1><p>One button. Whole combo. No permission needed.</p>
 <a class="btn" href="https://github.com/onehandmade/combo_remapper">Download on GitHub</a> <a class="btn alt" href="https://youtube.com/playlist?list=PLdhGZ74KtEfI">Watch demonstrations</a></header>
 <section><h2>Why we fight</h2><p>Combo ReMapper lets you perform complex key combinations with a single key or button. It is designed for people who find it hard to press several keys at once or to repeat fast inputs.</p></section>
@@ -49,7 +55,7 @@ td{border-color:var(--accent)}
 <section class="warn"><h2>AI notice</h2><p>This software was developed with AI assistance.</p></section>
 <footer>© 2026 Dani</footer></div>
 <div lang="hu" id="hu" hidden>
-<div class="mission"><h2>A mi lázadásunk</h2><p>LE A FALAKKAL! A mi kezünk, a mi szabályaink. Sosem kértünk engedélyt, és nem is fogunk!</p></div>
+<div class="mission"><h2><span class="clean">Ébresztő</span><span class="raw">Ébresztő, a kurva életbe</span></h2><p><span class="clean">ELÉG VOLT! Kizártak minket, hát tövestül berúgjuk az ajtót. A mi kezünk. A mi szabályaink. A mi játékaink!</span><span class="raw">BASZÓDJANAK MEG A LUSTA, ÖSSZECSAPOTT TERVEZÉSÜKKEL EGYÜTT! Elvették a pénzünket, aztán kizártak minket. Hát szétverjük azt a kibaszott ajtót. A mi kezünk. A mi szabályaink. A mi játékaink!</span></p></div>
 <header><h1>Combo ReMapper</h1><p>Egy gomb. Egész kombináció. Engedély nem kell.</p>
 <a class="btn" href="https://github.com/onehandmade/combo_remapper">Letöltés a GitHubról</a> <a class="btn alt" href="https://youtube.com/playlist?list=PLdhGZ74KtEfI">Bemutatóvideók</a></header>
 <section><h2>Miért harcolunk</h2><p>A Combo ReMapper segítségével összetett billentyűkombinációk adhatók ki egyetlen billentyűvel vagy gombbal. Azoknak készült, akiknek nehéz egyszerre több billentyűt lenyomni vagy gyorsan ismételni.</p></section>
