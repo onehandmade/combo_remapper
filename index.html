@@ -18,29 +18,44 @@ section{background:var(--card);border-radius:14px;padding:.5rem 1.25rem;margin:1
 .btn{display:inline-block;background:var(--accent);color:var(--on);padding:.9rem 1.4rem;margin:.3rem .3rem .3rem 0;border-radius:10px;font-weight:700;text-decoration:none}
 table{width:100%;border-collapse:collapse;margin-bottom:1rem}td{border-bottom:1px solid var(--accent);padding:.5rem;vertical-align:top}
 .warn{border:2px solid #d99a00}
+.mission{background:var(--accent);color:var(--on);border-radius:18px;padding:2.5rem 1.5rem;margin:1.5rem 0;text-align:center}
+.mission h2{font-size:1rem;text-transform:uppercase;letter-spacing:.15em;margin:0}
+.mission p{font-size:2rem;font-weight:800;line-height:1.3;margin:.8rem 0 0}
+.mission{background:#111;color:#fff;border:6px solid var(--accent);transform:rotate(-1deg)}
+.mission h2{color:#6fd39a}
+.mission p{font-family:Impact,system-ui,sans-serif;font-size:2.4rem;text-transform:uppercase}
+:root{color-scheme:dark;--bg:#0a0a0a;--card:#151515;--text:#f2f2f2;--accent:#4dff88;--on:#000}
+h1,h2,h3,.btn,button{font-family:Impact,"Arial Narrow",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+h1{font-size:3rem}
+h3{background:var(--accent);color:#000;display:inline-block;padding:.2rem .8rem;transform:rotate(-1.5deg)}
+section{border-radius:0;border:2px solid var(--accent);border-left-width:10px}
+.btn,button{border-radius:0}
+td{border-color:var(--accent)}
 </style>
 </head>
 <body>
 <main>
 <nav><button onclick="show('en')">English</button> <button onclick="show('hu')">Magyar</button></nav>
 <div lang="en" id="en">
-<header><h1>Combo ReMapper</h1><p>Accessible input remapping for Windows.</p>
+<div class="mission"><h2>Our rebellion</h2><p>Tear down the walls! Our hands, our rules. We never asked permission, and we never will!</p></div>
+<header><h1>Combo ReMapper</h1><p>One button. Whole combo. No permission needed.</p>
 <a class="btn" href="https://github.com/onehandmade/combo_remapper">Download on GitHub</a> <a class="btn alt" href="https://youtube.com/playlist?list=PLdhGZ74KtEfI">Watch demonstrations</a></header>
-<section><h2>Overview</h2><p>Combo ReMapper lets you perform complex key combinations with a single key or button. It is designed for people who find it hard to press several keys at once or to repeat fast inputs.</p></section>
-<section><h2>Features</h2><table><tr><td><strong>Input modes</strong></td><td>Hold, toggle, tap-and-hold, double-tap and turbo</td></tr><tr><td><strong>Devices</strong></td><td>Keyboard, mouse and controller</td></tr><tr><td><strong>Profiles</strong></td><td>A separate setup for each game or application</td></tr><tr><td><strong>Accessibility</strong></td><td>Keyboard mouse, tremor filter and one-button control</td></tr><tr><td><strong>Safety</strong></td><td>A panic key stops all remapping</td></tr></table></section>
+<section><h2>Why we fight</h2><p>Combo ReMapper lets you perform complex key combinations with a single key or button. It is designed for people who find it hard to press several keys at once or to repeat fast inputs.</p></section>
+<section><h2>Your weapons</h2><table><tr><td><strong>Input modes</strong></td><td>Hold, toggle, tap-and-hold, double-tap and turbo</td></tr><tr><td><strong>Devices</strong></td><td>Keyboard, mouse and controller</td></tr><tr><td><strong>Profiles</strong></td><td>A separate setup for each game or application</td></tr><tr><td><strong>Accessibility</strong></td><td>Keyboard mouse, tremor filter and one-button control</td></tr><tr><td><strong>Safety</strong></td><td>A panic key stops all remapping</td></tr></table></section>
 <section><h2>Tested compatibility</h2><p>PCSX2, GTA San Andreas, No More Heroes, VRChat, My Hero Ultra Rumble, Lollipop Chainsaw RePop.</p></section>
-<section><h2>Getting started</h2><ol><li>Install AutoHotkey v2.</li><li>Download Combo ReMapper and run it.</li><li>Follow the setup wizard or add your first combination.</li></ol></section>
+<section><h2>Join the fight</h2><ol><li>Install AutoHotkey v2.</li><li>Download Combo ReMapper and run it.</li><li>Follow the setup wizard or add your first combination.</li></ol></section>
 <section><h2>Languages</h2><p>The program is designed for multiple languages, including Hungarian and English. Community translations are welcome.</p></section>
 <section><h2>About the developer</h2><p>Combo ReMapper is developed by Dani, who is mobility-impaired, to improve accessibility where games do not provide it.</p></section>
 <section class="warn"><h2>AI notice</h2><p>This software was developed with AI assistance.</p></section>
 <footer>© 2026 Dani</footer></div>
 <div lang="hu" id="hu" hidden>
-<header><h1>Combo ReMapper</h1><p>Akadálymentes billentyű-átkiosztás Windowsra.</p>
+<div class="mission"><h2>A mi lázadásunk</h2><p>LE A FALAKKAL! A mi kezünk, a mi szabályaink. Sosem kértünk engedélyt, és nem is fogunk!</p></div>
+<header><h1>Combo ReMapper</h1><p>Egy gomb. Egész kombináció. Engedély nem kell.</p>
 <a class="btn" href="https://github.com/onehandmade/combo_remapper">Letöltés a GitHubról</a> <a class="btn alt" href="https://youtube.com/playlist?list=PLdhGZ74KtEfI">Bemutatóvideók</a></header>
-<section><h2>Áttekintés</h2><p>A Combo ReMapper segítségével összetett billentyűkombinációk adhatók ki egyetlen billentyűvel vagy gombbal. Azoknak készült, akiknek nehéz egyszerre több billentyűt lenyomni vagy gyorsan ismételni.</p></section>
-<section><h2>Funkciók</h2><table><tr><td><strong>Beviteli módok</strong></td><td>Nyomva tartás, kapcsoló, koppintás és tartás, dupla koppintás és turbó</td></tr><tr><td><strong>Eszközök</strong></td><td>Billentyűzet, egér és kontroller</td></tr><tr><td><strong>Profilok</strong></td><td>Külön beállítás minden játékhoz vagy programhoz</td></tr><tr><td><strong>Akadálymentesség</strong></td><td>Billentyűzet-egér, remegésszűrő és egygombos vezérlés</td></tr><tr><td><strong>Biztonság</strong></td><td>Vészleállító billentyű állítja le az átkiosztást</td></tr></table></section>
+<section><h2>Miért harcolunk</h2><p>A Combo ReMapper segítségével összetett billentyűkombinációk adhatók ki egyetlen billentyűvel vagy gombbal. Azoknak készült, akiknek nehéz egyszerre több billentyűt lenyomni vagy gyorsan ismételni.</p></section>
+<section><h2>A fegyvereid</h2><table><tr><td><strong>Beviteli módok</strong></td><td>Nyomva tartás, kapcsoló, koppintás és tartás, dupla koppintás és turbó</td></tr><tr><td><strong>Eszközök</strong></td><td>Billentyűzet, egér és kontroller</td></tr><tr><td><strong>Profilok</strong></td><td>Külön beállítás minden játékhoz vagy programhoz</td></tr><tr><td><strong>Akadálymentesség</strong></td><td>Billentyűzet-egér, remegésszűrő és egygombos vezérlés</td></tr><tr><td><strong>Biztonság</strong></td><td>Vészleállító billentyű állítja le az átkiosztást</td></tr></table></section>
 <section><h2>Kipróbált kompatibilitás</h2><p>PCSX2, GTA San Andreas, No More Heroes, VRChat, My Hero Ultra Rumble, Lollipop Chainsaw RePop.</p></section>
-<section><h2>Első lépések</h2><ol><li>Telepítse az AutoHotkey v2 programot.</li><li>Töltse le a Combo ReMappert, majd indítsa el.</li><li>Kövesse a beállítás varázslót, vagy adja hozzá az első kombinációt.</li></ol></section>
+<section><h2>Állj be közénk</h2><ol><li>Telepítse az AutoHotkey v2 programot.</li><li>Töltse le a Combo ReMappert, majd indítsa el.</li><li>Kövesse a beállítás varázslót, vagy adja hozzá az első kombinációt.</li></ol></section>
 <section><h2>Nyelvek</h2><p>A program több nyelvre készült, köztük magyarra és angolra. A közösségi fordításokat szívesen fogadjuk.</p></section>
 <section><h2>A fejlesztőről</h2><p>A Combo ReMappert Dani fejleszti, aki mozgássérült. Célja, hogy ott is javítsa az akadálymentességet, ahol a játékok erről nem gondoskodnak.</p></section>
 <section class="warn"><h2>Figyelmeztetés: MI</h2><p>Ez a szoftver mesterséges intelligencia segítségével készült.</p></section>
