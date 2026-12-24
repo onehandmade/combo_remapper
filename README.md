@@ -539,7 +539,7 @@ This program was written with the help of AI (Claude, made by Anthropic). Dani c
 
 > ### Elegünk van a várakozásból
 >
-> - Nagyjából [1,3 milliárd ember, minden hatodik](https://www.who.int/news-room/fact-sheets/detail/disability-and-health), él jelentős fogyatékossággal. Nem vagyunk réteg.
+> - Nagyjából [1,3 milliárd ember, minden hatodik](https://www.who.int/news-room/fact-sheets/detail/disability-and-health), él jelentős egészségi akadállyal. Nem vagyunk réteg.
 > - A játékok egyszerre több gombot, hosszú nyomva tartást és őrült püfölést követelnek. Cerebrál paralízisem van. Ezek a követelmények kizárnak.
 > - A számítógép már most tud billentyűket átkiosztani, kapcsolni és ismételni. Ezt megtagadni tőlünk döntés.
 > - Az akadálymentességi irányelvek évek óta kérik az átállítható irányítást. A „nem tudtuk” nem mentség.
