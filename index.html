@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dani: accessibility projects</title>
+<title>Combo ReMapper by Dani</title>
 <style>
 :root{color-scheme:light;--bg:#f2f8f4;--card:#fff;--text:#17251c;--accent:#1f7a46;--on:#fff}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1812;--card:#19261d;--text:#e8f2eb;--accent:#6fd39a;--on:#0b1a10}}
@@ -16,10 +16,8 @@ nav{text-align:right}button{font:inherit;padding:.5rem 1rem;cursor:pointer}
 h1{font-size:2.4rem;margin-bottom:0;color:var(--accent)}
 section{background:var(--card);border-radius:14px;padding:.5rem 1.25rem;margin:1rem 0}
 .btn{display:inline-block;background:var(--accent);color:var(--on);padding:.9rem 1.4rem;margin:.3rem .3rem .3rem 0;border-radius:10px;font-weight:700;text-decoration:none}
-section{border-left:5px solid var(--accent)}
-h3{margin:2rem 0 .5rem;color:var(--accent);font-size:1.5rem}
-.toc a{color:var(--accent);margin-right:1rem}
-.warn{border:2px solid #d99a00;border-radius:12px;padding:0 1rem;margin:1rem 0}
+table{width:100%;border-collapse:collapse;margin-bottom:1rem}td{border-bottom:1px solid var(--accent);padding:.5rem;vertical-align:top}
+.warn{border:2px solid #d99a00}
 .mission{background:var(--accent);color:var(--on);border-radius:18px;padding:2.5rem 1.5rem;margin:1.5rem 0;text-align:center}
 .mission h2{font-size:1rem;text-transform:uppercase;letter-spacing:.15em;margin:0}
 .mission p{font-size:2rem;font-weight:800;line-height:1.3;margin:.8rem 0 0}
@@ -32,6 +30,7 @@ h1{font-size:3rem}
 h3{background:var(--accent);color:#000;display:inline-block;padding:.2rem .8rem;transform:rotate(-1.5deg)}
 section{border-radius:0;border:2px solid var(--accent);border-left-width:10px}
 .btn,button{border-radius:0}
+td{border-color:var(--accent)}
 .mission{box-shadow:0 0 30px var(--accent);border-width:10px}
 .mission h2{font-size:1.4rem}
 .mission p{font-size:clamp(2rem,8vw,3.8rem);line-height:1.15;overflow-wrap:break-word}
@@ -50,59 +49,100 @@ section{box-shadow:8px 8px 0 #ffe600;margin:1.8rem 0}
 .mission p{color:#fff;text-shadow:3px 3px 0 #000}
 .btn,button{background:#ffe600;color:#000;border:3px solid #000;box-shadow:5px 5px 0 var(--accent);margin:.3rem .6rem .5rem 0}
 .alt{background:var(--accent);color:#000}
+.why summary{cursor:pointer;font-family:Impact,system-ui,sans-serif;text-transform:uppercase;font-size:1.4rem;list-style:none;display:inline-block}
+.punch{font-size:clamp(2.2rem,9vw,4rem);line-height:1.15}
+.pad{display:inline-block;width:3rem;height:3rem;line-height:3rem;margin:.25rem;border:3px solid var(--accent);border-radius:50%;text-align:center;touch-action:none;user-select:none}.pad.on{background:var(--accent)}
+.out{font-size:1.8rem;font-weight:800}
 </style>
 </head>
 <body>
 <main>
 <nav><button onclick="show('en')">English</button> <button onclick="show('hu')">Magyar</button> <button onclick="document.body.classList.toggle('uncensored')">True version (swearing) / Az igazi változat (káromkodással)</button></nav>
-<div lang="en" id="en"><div class="mission"><h2><span class="clean">Wake up</span><span class="raw">Wake the hell up</span></h2><p><span class="clean">ENOUGH! They locked us out, so we’re kicking the door off its hinges. Our hands. Our rules. Our games!</span><span class="raw">FUCK THEM AND THEIR LAZY, HALF-ASSED DESIGN! They took our money and locked us out. So we’re smashing the fucking door down. Our hands. Our rules. Our games!</span></p></div>
-<div class="real"><p>I have cerebral palsy. It affects both my legs and both my hands.</p><p><span class="clean">“Just press faster” is not advice. It is a locked door.</span><span class="raw">“Just press faster”? Fuck that. My hands don’t work that way, and they never will.</span></p><p>I’m not waiting to be fixed. <strong>Fix the games.</strong></p></div>
-<header><h1>Dani’s arsenal</h1><p>Built to smash barriers. No permission needed.</p></header>
-<section class="rant"><h2>Decades of silence</h2><p>For decades, too many game companies looked straight past us. New engines, bigger budgets, shinier graphics, and still no way to change the damn buttons.</p><p><span class="clean">That is not an oversight. After this long, it is a choice.</span><span class="raw">That is not a fucking oversight. After this long, it is a choice.</span></p><h2>How is this supposed to be fun?</h2><p>Failing the same button prompt again and again. Hands aching. Watching the story stop at a wall you were never built to climb. That is not a challenge. That is being thrown out of something you paid for.</p><h2>How we take it back</h2><ul><li>One key does the work of many.</li><li>Toggle what they expect you to hold.</li><li>Let turbo do the mashing.</li><li>Build a keyboard that fits you, not them.</li><li>Share it, so the next person doesn’t start from nothing.</li></ul><p><strong>And the fun part? We’re taking it back without asking.</strong></p><p><strong><span class="clean">Keep your excuses. We’re going to enjoy watching them rot. Every wall you built, we’ll gut, strip for parts and leave wide open. And we’ll be grinning the whole damn time.</span><span class="raw">Choke on your excuses, you soulless suits. Every fucking wall you built, we’ll gut, strip for parts and leave wide open. And we’ll be grinning the whole damn time.</span></strong></p><h2>“It isn’t worth it.”</h2><p>That’s what they say. Worth <em>what</em>? A menu option? A few more lines of code? <span class="clean">They’re telling you that you aren’t worth it.</span><span class="raw">They’re telling you to your face that you aren’t worth a damn thing.</span></p><p><strong><span class="clean">Wrong. We are worth it. We always were.</span><span class="raw">Fuck that. We are worth it. We always were.</span></strong></p></section>
-<p class="toc"><a href="#en-input">Type your way</a><a href="#en-video">Make some noise</a><a href="#en-games">Take back the games</a></p>
-<div class="warn"><h2>⚠ AI warning</h2><p>These projects were made with help from AI. Please test them before relying on them, and if you prefer not to use AI-assisted software, you now know in advance.</p></div>
-<h3 id="en-input">Type your way</h3>
-<section><h2>Combo ReMapper</h2><p>Five keys? Screw that. One input does it.</p><a class="btn" href="https://onehandmade.github.io/combo_remapper/">Website</a><a class="btn" href="https://github.com/onehandmade/combo_remapper">Grab it</a></section>
-<section><h2>OSK Maker</h2><p>Their keyboard doesn’t fit? Build your own.</p><p>Design the keys, then export your keyboard as a script or a program.</p><a class="btn" href="https://github.com/onehandmade/OSK-Maker">Grab it</a></section>
-<section><h2>Krita keyboard</h2><p>One-handed on-screen keyboard for Krita (preset in OSK Maker).</p><p>A resizable, see-through, tabbed bar built for drawing one-handed.</p><a class="btn" href="https://github.com/onehandmade/OSK-Maker">Grab it</a></section>
-<section><h2>Math keyboard</h2><p>On-screen keyboard for mathematical symbols.</p><p>Symbols on a resizable, see-through bar at the bottom of your screen.</p><a class="btn" href="https://github.com/onehandmade/math_osk-">Grab it</a></section>
-<section><h2>Coding keyboard</h2><p>Code with a mouse. Nobody gets to say you can’t.</p><a class="btn" href="https://github.com/onehandmade/coding_osk">Grab it</a></section>
-<section><h2>Voice Coder</h2><p>No hands? Still heard. Dictate into any Windows app.</p><p>Speech recognition runs on your own computer, in English and Hungarian, with spoken commands.</p><a class="btn" href="https://github.com/onehandmade/voice_coder-">Grab it</a></section>
-<h3 id="en-video">Make some noise</h3>
-<section><h2>FX Studio</h2><p>Hijack your stream with live video effects.</p><a class="btn" href="https://github.com/onehandmade/FX-Studio">Grab it</a></section>
-<section><h2>Camcorder for OBS</h2><p>A 2005 camcorder look for your camera.</p><p>Make your stream look like it was shot in a bedroom in 2005.</p><a class="btn" href="https://github.com/onehandmade/OBS-camcord-Filter">Grab it</a></section>
-<section><h2>UV texture fitter</h2><p>Fits images onto 3D model UV templates.</p><p>Drop your art onto the model’s template and stop fighting the layout.</p><a class="btn" href="https://github.com/onehandmade/uv_fitter">Grab it</a></section>
-<h3 id="en-games">Take back the games</h3>
-<section><h2>Monika After Story submods</h2><p>Your game, your nerves: No Scares and Gentle Quit.</p><a class="btn" href="https://github.com/onehandmade/MAS-Comfort-Pack">Grab it</a></section>
-<section><h2>Why we fight</h2><p>I have cerebral palsy, which affects my legs and hands, so I am mobility-impaired. I build tools that make computers and games easier to use, especially where companies don’t.</p></section>
-<section><h2>Join the fight</h2><p><a class="btn" href="https://github.com/onehandmade/HOME/issues/new">Join the rebels</a></p><p><small>Needs a free GitHub account. Messages are public.</small></p></section>
-<footer>Created by Dani, who is mobility-impaired. © 2026 · Developed with AI assistance</footer></div>
-<div lang="hu" id="hu" hidden><div class="mission"><h2><span class="clean">Ébresztő</span><span class="raw">Ébresztő, a kurva életbe</span></h2><p><span class="clean">ELÉG VOLT! Kizártak minket, hát tövestül berúgjuk az ajtót. A mi kezünk. A mi szabályaink. A mi játékaink!</span><span class="raw">BASZÓDJANAK MEG A LUSTA, ÖSSZECSAPOTT TERVEZÉSÜKKEL EGYÜTT! Elvették a pénzünket, aztán kizártak minket. Hát szétverjük azt a kibaszott ajtót. A mi kezünk. A mi szabályaink. A mi játékaink!</span></p></div>
-<div class="real"><p>Cerebrál paralízisem van. Mindkét lábamat és mindkét kezemet érinti.</p><p><span class="clean">A „nyomd gyorsabban” nem tanács. Ez egy zárt ajtó.</span><span class="raw">„Nyomd gyorsabban”? A francokat! Az én kezem nem így működik, és soha nem is fog.</span></p><p>Nem arra várok, hogy engem megjavítsanak. <strong>A játékokat javítsátok meg.</strong></p></div>
-<header><h1>Dani fegyvertára</h1><p>Falakat döntünk le. Engedély nem kell.</p></header>
-<section class="rant"><h2>Évtizedek csendje</h2><p>Évtizedeken át túl sok játékcég nézett keresztül rajtunk. Új motorok, nagyobb költségvetés, csillogóbb grafika, és még mindig nem lehet átállítani a rohadt gombokat.</p><p><span class="clean">Ez nem figyelmetlenség. Ennyi idő után ez döntés.</span><span class="raw">Ez nem egy kibaszott véletlen. Ennyi idő után ez döntés.</span></p><h2>Hogy lenne ez szórakoztató?</h2><p>Ugyanazt a gombfeliratot elrontani újra meg újra. Fájó kezek. Nézni, ahogy a történet megáll egy falnál, amit neked nem lehet megmászni. Ez nem kihívás. Ez azt jelenti, hogy kidobnak valamiből, amiért fizettél.</p><h2>Hogyan vesszük vissza</h2><ul><li>Egy billentyű elvégzi sok munkáját.</li><li>Kapcsoló lesz abból, amit nyomva kellene tartani.</li><li>A püfölést a turbó végzi.</li><li>Olyan billentyűzetet építünk, ami ránk illik, nem rájuk.</li><li>Megosztjuk, hogy a következőnek ne nulláról kelljen kezdenie.</li></ul><p><strong>És tudod, mi benne a buli? Kérdés nélkül vesszük vissza.</strong></p><p><strong><span class="clean">Tartsátok meg a kifogásaitokat. Élvezni fogjuk, ahogy elrohadnak. Minden falatokat kibelezzük, alkatrészekre szedjük, és tárva-nyitva hagyjuk. És végig vigyorogni fogunk.</span><span class="raw">Fulladjatok meg a kifogásaitoktól, ti lélektelen öltönyösök. Minden kibaszott falatokat kibelezzük, alkatrészekre szedjük, és tárva-nyitva hagyjuk. És végig vigyorogni fogunk.</span></strong></p><h2>„Nem éri meg.”</h2><p>Ezt mondják. <em>Mit</em> nem ér meg? Egy menüpontot? Néhány sor kódot? <span class="clean">Azt üzenik, hogy te nem éred meg.</span><span class="raw">A szemedbe mondják, hogy egy rohadt fillért sem érsz.</span></p><p><strong><span class="clean">Tévednek. Megérjük. Mindig is megértük.</span><span class="raw">A francokat! Megérjük. Mindig is megértük.</span></strong></p></section>
-<p class="toc"><a href="#hu-input">Gépelj a magad módján</a><a href="#hu-video">Csapj zajt</a><a href="#hu-games">Vedd vissza a játékokat</a></p>
-<div class="warn"><h2>⚠ Figyelmeztetés: MI</h2><p>Ezek a projektek mesterséges intelligencia segítségével készültek. Kérjük, használat előtt próbálja ki őket. Ha nem szeretne MI-vel készült szoftvert használni, most előre tud róla.</p></div>
-<h3 id="hu-input">Gépelj a magad módján</h3>
-<section><h2>Combo ReMapper</h2><p>Öt billentyű? Felejtsd el. Egy mozdulat elég.</p><a class="btn" href="https://onehandmade.github.io/combo_remapper/">Weboldal</a><a class="btn" href="https://github.com/onehandmade/combo_remapper">Vidd el</a></section>
-<section><h2>OSK Maker</h2><p>Nem jó az ő billentyűzetük? Építsd meg a sajátodat.</p><p>Tervezd meg a gombokat, majd mentsd a billentyűzetet szkriptként vagy programként.</p><a class="btn" href="https://github.com/onehandmade/OSK-Maker">Vidd el</a></section>
-<section><h2>Krita keyboard</h2><p>Egykezes képernyő-billentyűzet a Kritához (az OSK Maker előbeállítása).</p><p>Átméretezhető, áttetsző, füles sáv egykezes rajzoláshoz.</p><a class="btn" href="https://github.com/onehandmade/OSK-Maker">Vidd el</a></section>
-<section><h2>Math keyboard</h2><p>Képernyő-billentyűzet matematikai jelekhez.</p><p>Jelek egy átméretezhető, áttetsző sávon a képernyő alján.</p><a class="btn" href="https://github.com/onehandmade/math_osk-">Vidd el</a></section>
-<section><h2>Coding keyboard</h2><p>Programozz egérrel. Senki nem mondhatja, hogy nem lehet.</p><a class="btn" href="https://github.com/onehandmade/coding_osk">Vidd el</a></section>
-<section><h2>Voice Coder</h2><p>Kéz nélkül is hallatod a hangod. Diktálj bármely windowsos programba.</p><p>A beszédfelismerés a saját gépeden fut, magyarul és angolul, hangutasításokkal.</p><a class="btn" href="https://github.com/onehandmade/voice_coder-">Vidd el</a></section>
-<h3 id="hu-video">Csapj zajt</h3>
-<section><h2>FX Studio</h2><p>Törd fel az unalmat élő videóeffektekkel.</p><a class="btn" href="https://github.com/onehandmade/FX-Studio">Vidd el</a></section>
-<section><h2>Camcorder for OBS</h2><p>2005-ös videókamera-hatás a kamerádhoz.</p><p>Legyen olyan az adásod, mintha 2005-ben vették volna fel a szobádban.</p><a class="btn" href="https://github.com/onehandmade/OBS-camcord-Filter">Vidd el</a></section>
-<section><h2>UV texture fitter</h2><p>Képek illesztése 3D modellek UV-sablonjára.</p><p>Tedd a rajzodat a modell sablonjára, és ne küzdj tovább az elrendezéssel.</p><a class="btn" href="https://github.com/onehandmade/uv_fitter">Vidd el</a></section>
-<h3 id="hu-games">Vedd vissza a játékokat</h3>
-<section><h2>Monika After Story submods</h2><p>A te játékod, a te idegeid: No Scares és Gentle Quit.</p><a class="btn" href="https://github.com/onehandmade/MAS-Comfort-Pack">Vidd el</a></section>
-<section><h2>Miért harcolunk</h2><p>Cerebrál paralízisem van, amely a lábaimat és a kezeimet érinti, ezért mozgássérült vagyok. Olyan eszközöket készítek, amelyek megkönnyítik a számítógép és a játékok használatát, különösen ott, ahol a cégek erről nem gondoskodnak.</p></section>
-<section><h2>Állj be közénk</h2><p><a class="btn" href="https://github.com/onehandmade/HOME/issues/new">Csatlakozz a lázadókhoz</a></p><p><small>Ingyenes GitHub-fiók szükséges. Az üzenetek nyilvánosak.</small></p></section>
-<footer>Készítette: Dani, aki mozgássérült. © 2026 · Mesterséges intelligencia segítségével készült</footer></div>
+<div lang="en" id="en">
+<h1 class="punch">One key. They wouldn’t give me one key.</h1>
+<p><button class="noise" data-done="Link copied">📣 Make some noise</button></p>
+<details class="why"><summary class="btn">Hack the corporations</summary>
+<section><p><strong>No break-ins. We hack their excuses. Send them this.</strong></p><p class="letter" style="white-space:pre-line">Hello,
+
+I want to play your game, but its controls shut me out.
+
+Please let players remap every button, switch holding and mashing to toggles, and adjust or skip timed inputs.
+
+About 1 in 6 people live with a significant disability. We are worth it.
+
+When will you add these?</p><p><button class="copy" data-done="Copied">Copy the letter</button></p></section></details>
+
+<div class="mission"><h2><span class="clean">Wake up</span><span class="raw">Wake the hell up</span></h2><p><span class="clean">ENOUGH! They locked us out, so we’re kicking the door off its hinges. Our hands. Our rules. Our games!</span><span class="raw">FUCK THEM AND THEIR LAZY, HALF-ASSED DESIGN! They took our money and locked us out. So we’re smashing the fucking door down. Our hands. Our rules. Our games!</span></p></div>
+<div class="mission"><p><span class="clean">Your excuses are trash. Your locked buttons are trash. Fix your game or get out of our way.</span><span class="raw">Your excuses are fucking garbage. Your locked buttons are garbage. Fix your shit or get the hell out of our way.</span></p></div>
+<header><h1>Combo ReMapper</h1><p>One button. Whole combo. No permission needed.</p>
+<a class="btn" href="https://github.com/onehandmade/combo_remapper">Grab it on GitHub</a> <a class="btn alt" href="https://youtube.com/playlist?list=PLdhGZ74KtEfI">See it fight</a></header>
+<details class="why"><summary class="btn">My story</summary>
+<div class="real"><p>I have cerebral palsy. It affects both my legs and both my hands.</p><p><span class="clean">“Just press faster” is not advice. It is a locked door.</span><span class="raw">“Just press faster”? Fuck that. My hands don’t work that way, and they never will.</span></p><p>I’m not waiting to be fixed. <strong>Fix the games.</strong></p><p>I had this project in mind for a few years.</p><p>Then I reached out to a company that could very easily have made one key rebindable. They didn’t. They said it isn’t worth it.</p><p>That’s when I decided to go all in.</p><p><a class="btn" href="https://github.com/onehandmade/HOME/issues/new">Join the revolution</a></p></div>
+</details>
+<details class="why"><summary class="btn">Why we do this</summary>
+<section><h2>Listen up. This isn’t a pose.</h2><p>A few studios got it right. Too many still haven’t. We’re not sitting in the dark waiting for the rest.</p><p>I’m not here to look tough. I’m here because my hands are mine, my games are mine, and I’m done apologizing for either.</p><p>My amp is a script. My riff is one key. Turn it up.</p></section>
+<section><h2>The ugly truth</h2><p>You can pay full price and never see the ending.</p><p>Some of us have to hand the controller to someone else and watch them play our own game.</p><p>“Easy mode” doesn’t help if you still have to hammer a button your hand can’t hammer.</p><p><span class="clean">And it can be done. The Xbox Adaptive Controller arrived in 2018. The Last of Us Part II shipped in 2020 with remappable controls and a long list of options. So what’s everyone else’s excuse?</span><span class="raw">And it can be done. The Xbox Adaptive Controller arrived in 2018. The Last of Us Part II shipped in 2020 with remappable controls and a long list of options. So what the hell is everyone else’s excuse?</span></p></section>
+<section><h2>No encore for excuses</h2><p>This isn’t a charity project. It’s a weapon against locked controls, built by someone who got tired of losing to a button layout.</p><p>One finger. One hit. The whole combo screams out.</p><p><span class="clean">Plug it in, turn it up and play your game your way.</span><span class="raw">Plug it in, turn it up and play your damn game your way.</span></p></section>
+<section><h2>“Not enough of you to matter.”</h2><p><span class="clean">Wrong.</span><span class="raw">Bullshit.</span> The <a href="https://www.who.int/news-room/fact-sheets/detail/disability-and-health" style="color:var(--accent)">World Health Organization</a> estimates 1.3 billion people, 1 in 6, live with a significant disability. Not every one of them needs the same settings. That is exactly why we need options.</p><p><span class="clean">And if it were only one player, that player would still have paid.</span><span class="raw">And if it were only one player, that player still paid full damn price.</span></p></section>
+<section class="rant"><h2>Decades of silence</h2><p>For decades, too many game companies looked straight past us. New engines, bigger budgets, shinier graphics, and still too many games where you can’t change the damn buttons.</p><p><span class="clean">That is not an oversight. After this long, it is a choice.</span><span class="raw">That is not a fucking oversight. After this long, it is a choice.</span></p><h2>How is this supposed to be fun?</h2><p>Failing the same button prompt again and again. Hands aching. Watching the story stop at a wall you were never built to climb. That is not a challenge. That is being thrown out of something you paid for.</p><h2>How we take it back</h2><ul><li>One key does the work of many.</li><li>Toggle what they expect you to hold.</li><li>Let turbo do the mashing.</li><li>Build a keyboard that fits you, not them.</li><li>Share it, so the next person doesn’t start from nothing.</li></ul><p><strong>And the fun part? We’re taking it back without asking.</strong></p><h2>“It isn’t worth it.”</h2><p>That’s what they say. Worth <em>what</em>? A menu option? A few more lines of code? <span class="clean">They’re telling you that you aren’t worth it.</span><span class="raw">They’re telling you to your face that you aren’t worth a damn thing.</span></p><p><strong><span class="clean">Wrong. We are worth it. We always were.</span><span class="raw">Fuck that. We are worth it. We always were.</span></strong></p></section>
+</details>
+
+<section><h2>Why we fight</h2><p>Combo ReMapper lets you perform complex key combinations with a single key or button. It is designed for people who find it hard to press several keys at once or to repeat fast inputs.</p></section>
+<section><h2>Your arsenal</h2><table><tr><td><strong>Input modes</strong></td><td>Hold, toggle, tap-and-hold, double-tap and turbo</td></tr><tr><td><strong>Devices</strong></td><td>Keyboard, mouse and controller</td></tr><tr><td><strong>Profiles</strong></td><td>A separate setup for each game or application</td></tr><tr><td><strong>Accessibility</strong></td><td>Keyboard mouse, tremor filter and one-button control</td></tr><tr><td><strong>Safety</strong></td><td>A panic key stops all remapping</td></tr></table></section>
+<section><h2>Battle-tested</h2><p>PCSX2, GTA San Andreas, No More Heroes, VRChat, My Hero Ultra Rumble, Lollipop Chainsaw RePop.</p></section>
+<section><h2>Join the fight</h2><ol><li>Arm yourself: install AutoHotkey v2.</li><li>Download Combo ReMapper and run it.</li><li>Follow the setup wizard or add your first combination.</li></ol></section>
+<section><h2>Every voice counts</h2><p>The program is designed for multiple languages, including Hungarian and English. Community translations are welcome.</p></section>
+<section><h2>Who started this</h2><p>Combo ReMapper is developed by Dani, who is mobility-impaired, to improve accessibility where games do not provide it.</p></section>
+<section class="warn"><h2><span class="clean">Straight talk: AI</span><span class="raw">No bullshit: AI</span></h2><p>This software was developed with AI assistance.</p></section>
+<footer>© 2026 Dani</footer></div>
+<div lang="hu" id="hu" hidden>
+<h1 class="punch">Egy billentyű. Egyetlen billentyűt sem adtak.</h1>
+<p><button class="noise" data-done="Link másolva">📣 Csapj zajt</button></p>
+<details class="why"><summary class="btn">Hackeld meg a nagyvállalatokat</summary>
+<section><p><strong>Nem törünk be sehová. A kifogásaikat törjük fel. Küldd el nekik ezt.</strong></p><p class="letter" style="white-space:pre-line">Üdvözlöm!
+
+Szeretnék játszani a játékukkal, de az irányítása kizár.
+
+Kérem, tegyék átkioszthatóvá az összes gombot, legyen kapcsoló a nyomva tartás és a püfölés helyett, és lehessen az időzített részeket beállítani vagy átugrani.
+
+Nagyjából minden hatodik ember jelentős egészségi akadállyal él. Megérjük.
+
+Mikor vezetik be ezeket?</p><p><button class="copy" data-done="Másolva">Levél másolása</button></p></section></details>
+
+<div class="mission"><h2><span class="clean">Ébresztő</span><span class="raw">Ébresztő, a kurva életbe</span></h2><p><span class="clean">ELÉG VOLT! Kizártak minket, hát tövestül berúgjuk az ajtót. A mi kezünk. A mi szabályaink. A mi játékaink!</span><span class="raw">BASZÓDJANAK MEG A LUSTA, ÖSSZECSAPOTT TERVEZÉSÜKKEL EGYÜTT! Elvették a pénzünket, aztán kizártak minket. Hát szétverjük azt a kibaszott ajtót. A mi kezünk. A mi szabályaink. A mi játékaink!</span></p></div>
+<div class="mission"><p><span class="clean">A kifogásaitok szemétbe valók. A lezárt gombjaitok is. Javítsátok meg a játékot, vagy álljatok félre az útból.</span><span class="raw">A kifogásaitok egy rakás szar. A lezárt gombjaitok is. Hozzátok rendbe a szarotokat, vagy takarodjatok az útból.</span></p></div>
+<header><h1>Combo ReMapper</h1><p>Egy gomb. Egész kombináció. Engedély nem kell.</p>
+<a class="btn" href="https://github.com/onehandmade/combo_remapper">Letöltés a GitHubról</a> <a class="btn alt" href="https://youtube.com/playlist?list=PLdhGZ74KtEfI">Bemutatóvideók</a></header>
+<details class="why"><summary class="btn">Az én történetem</summary>
+<div class="real"><p>Cerebrál paralízisem van. Mindkét lábamat és mindkét kezemet érinti.</p><p><span class="clean">A „nyomd gyorsabban” nem tanács. Ez egy zárt ajtó.</span><span class="raw">„Nyomd gyorsabban”? A francokat! Az én kezem nem így működik, és soha nem is fog.</span></p><p>Nem arra várok, hogy engem megjavítsanak. <strong>A játékokat javítsátok meg.</strong></p><p>Ez a projekt már néhány éve a fejemben volt.</p><p>Aztán megkerestem egy céget, amely nagyon könnyen átállíthatóvá tehetett volna egy billentyűt. Nem tették meg. Azt mondták, nem éri meg.</p><p>Akkor döntöttem el, hogy mindent beleadok.</p><p><a class="btn" href="https://github.com/onehandmade/HOME/issues/new">Csatlakozz a forradalomhoz</a></p></div>
+</details>
+<details class="why"><summary class="btn">Miért csináljuk</summary>
+<section><h2>Figyelj. Ez nem póz.</h2><p>Néhány stúdió jól csinálta. Túl sok még mindig nem. Nem ülünk a sötétben a többiekre várva.</p><p>Nem azért vagyok itt, hogy keménynek látsszak. Azért, mert a kezem az enyém, a játékaim az enyémek, és egyikért sem kérek többé bocsánatot.</p><p>Az erősítőm egy szkript. A riffem egyetlen billentyű. Tekerd fel.</p></section>
+<section><h2>A csúnya igazság</h2><p>Kifizetheted a teljes árat, és sosem látod a végét.</p><p>Néhányunknak át kell adnia a kontrollert valaki másnak, és nézni, ahogy ő játszik a saját játékunkkal.</p><p>A „könnyű mód” nem segít, ha ugyanúgy püfölni kell egy gombot, amit a kezed nem tud püfölni.</p><p><span class="clean">Pedig meg lehet csinálni. Az Xbox Adaptive Controller 2018-ban jelent meg. A The Last of Us Part II 2020-ban átállítható irányítással és beállítások hosszú sorával érkezett. Akkor mi a többiek kifogása?</span><span class="raw">Pedig meg lehet csinálni. Az Xbox Adaptive Controller 2018-ban jelent meg. A The Last of Us Part II 2020-ban átállítható irányítással és beállítások hosszú sorával érkezett. Akkor mi a francos kifogása van a többieknek?</span></p></section>
+<section><h2>A kifogásoknak nincs ráadás</h2><p>Ez nem jótékonysági projekt. Ez fegyver a lezárt irányítás ellen, attól, akinek elege lett, hogy egy gombkiosztás győzze le.</p><p>Egy ujj. Egy ütés. Az egész kombó felüvölt.</p><p><span class="clean">Dugd be, tekerd fel, és játszd a játékod a magad módján.</span><span class="raw">Dugd be, tekerd fel, és játszd a kurva játékod a magad módján.</span></p></section>
+<section><h2>„Nem vagytok elegen, hogy számítsatok.”</h2><p><span class="clean">Tévedés.</span><span class="raw">Baromság.</span> Az <a href="https://www.who.int/news-room/fact-sheets/detail/disability-and-health" style="color:var(--accent)">Egészségügyi Világszervezet</a> becslése szerint 1,3 milliárd ember, minden hatodik, él jelentős egészségi akadállyal. Nem mindegyiküknek ugyanazok a beállítások kellenek. Pont ezért kellenek választási lehetőségek.</p><p><span class="clean">És ha csak egyetlen játékos lenne, ő akkor is fizetett érte.</span><span class="raw">És ha csak egyetlen játékos lenne, ő akkor is a teljes rohadt árat fizette ki.</span></p></section>
+<section class="rant"><h2>Évtizedek csendje</h2><p>Évtizedeken át túl sok játékcég nézett keresztül rajtunk. Új motorok, nagyobb költségvetés, csillogóbb grafika, és még mindig túl sok játékban nem lehet átállítani a rohadt gombokat.</p><p><span class="clean">Ez nem figyelmetlenség. Ennyi idő után ez döntés.</span><span class="raw">Ez nem egy kibaszott véletlen. Ennyi idő után ez döntés.</span></p><h2>Hogy lenne ez szórakoztató?</h2><p>Ugyanazt a gombfeliratot elrontani újra meg újra. Fájó kezek. Nézni, ahogy a történet megáll egy falnál, amit neked nem lehet megmászni. Ez nem kihívás. Ez azt jelenti, hogy kidobnak valamiből, amiért fizettél.</p><h2>Hogyan vesszük vissza</h2><ul><li>Egy billentyű elvégzi sok munkáját.</li><li>Kapcsoló lesz abból, amit nyomva kellene tartani.</li><li>A püfölést a turbó végzi.</li><li>Olyan billentyűzetet építünk, ami ránk illik, nem rájuk.</li><li>Megosztjuk, hogy a következőnek ne nulláról kelljen kezdenie.</li></ul><p><strong>És tudod, mi benne a buli? Kérdés nélkül vesszük vissza.</strong></p><h2>„Nem éri meg.”</h2><p>Ezt mondják. <em>Mit</em> nem ér meg? Egy menüpontot? Néhány sor kódot? <span class="clean">Azt üzenik, hogy te nem éred meg.</span><span class="raw">A szemedbe mondják, hogy egy rohadt fillért sem érsz.</span></p><p><strong><span class="clean">Tévednek. Megérjük. Mindig is megértük.</span><span class="raw">A francokat! Megérjük. Mindig is megértük.</span></strong></p></section>
+</details>
+
+<section><h2>Miért harcolunk</h2><p>A Combo ReMapper segítségével összetett billentyűkombinációk adhatók ki egyetlen billentyűvel vagy gombbal. Azoknak készült, akiknek nehéz egyszerre több billentyűt lenyomni vagy gyorsan ismételni.</p></section>
+<section><h2>A fegyvereid</h2><table><tr><td><strong>Beviteli módok</strong></td><td>Nyomva tartás, kapcsoló, koppintás és tartás, dupla koppintás és turbó</td></tr><tr><td><strong>Eszközök</strong></td><td>Billentyűzet, egér és kontroller</td></tr><tr><td><strong>Profilok</strong></td><td>Külön beállítás minden játékhoz vagy programhoz</td></tr><tr><td><strong>Akadálymentesség</strong></td><td>Billentyűzet-egér, remegésszűrő és egygombos vezérlés</td></tr><tr><td><strong>Biztonság</strong></td><td>Vészleállító billentyű állítja le az átkiosztást</td></tr></table></section>
+<section><h2>Harcban kipróbálva</h2><p>PCSX2, GTA San Andreas, No More Heroes, VRChat, My Hero Ultra Rumble, Lollipop Chainsaw RePop.</p></section>
+<section><h2>Állj be közénk</h2><ol><li>Fegyverkezz fel: telepítsd az AutoHotkey v2-t.</li><li>Töltse le a Combo ReMappert, majd indítsa el.</li><li>Kövesse a beállítás varázslót, vagy adja hozzá az első kombinációt.</li></ol></section>
+<section><h2>Minden hang számít</h2><p>A program több nyelvre készült, köztük magyarra és angolra. A közösségi fordításokat szívesen fogadjuk.</p></section>
+<section><h2>Ki indította</h2><p>A Combo ReMappert Dani fejleszti, aki mozgássérült. Célja, hogy ott is javítsa az akadálymentességet, ahol a játékok erről nem gondoskodnak.</p></section>
+<section class="warn"><h2>Figyelmeztetés: MI</h2><p>Ez a szoftver mesterséges intelligencia segítségével készült.</p></section>
+<footer>© 2026 Dani</footer></div>
 </main>
 <script>
 function show(l){for(const x of ['en','hu'])document.getElementById(x).hidden=x!==l;document.documentElement.lang=l}
 show('en')
+</script>
+<script>
+document.querySelectorAll('.noise').forEach(b=>b.onclick=()=>{
+if(navigator.share)navigator.share({title:document.title,url:location.href}).catch(()=>{});
+else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>b.textContent=b.dataset.done).catch(()=>{});
+});
+document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.closest('section').querySelector('.letter').textContent).then(()=>b.textContent=b.dataset.done).catch(()=>{})});
 </script>
 </body>
 </html>
