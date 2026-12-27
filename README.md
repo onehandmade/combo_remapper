@@ -1,6 +1,20 @@
 # Combo ReMapper 9.9
 
-**Play and work with fewer keys, fewer fingers and less effort.**
+> ### We’re done waiting
+>
+> - About [1.3 billion people, 1 in 6](https://www.who.int/news-room/fact-sheets/detail/disability-and-health), live with a significant disability. We are not a niche.
+> - Games demand several buttons at once, long holds and frantic mashing. My hands have cerebral palsy. Those demands shut me out.
+> - Computers can already remap, toggle and repeat keys. Refusing us that is a choice.
+> - Accessibility guidelines have asked for remappable controls for years. “Nobody knew” is no excuse.
+>
+> **They say it isn’t worth it. We are worth it, and we’re taking our games back without asking.**
+
+<details>
+<summary><strong>True version (swearing)</strong></summary>
+
+> **Fuck “not worth it”. One in six people is not a rounding error, and we’re done begging.**
+
+</details>
 
 Combo ReMapper is a remapper for keyboard, mouse and controller input, built for people who have limited use of their hands. One key press can do what normally takes several keys, a held key or a burst of fast repeats. Every game or program gets its own profile, and a built-in cheat sheet reminds you what each key does.
 
@@ -583,7 +597,21 @@ This program was written with the help of AI (Claude, made by Anthropic). Dani c
 
 # Combo ReMapper 9.9 – Magyar
 
-**Játssz és dolgozz kevesebb billentyűvel, kevesebb ujjal és kevesebb erőfeszítéssel.**
+> ### Elegünk van a várakozásból
+>
+> - Nagyjából [1,3 milliárd ember, minden hatodik](https://www.who.int/news-room/fact-sheets/detail/disability-and-health), él jelentős egészségi akadállyal. Nem vagyunk réteg.
+> - A játékok egyszerre több gombot, hosszú nyomva tartást és őrült püfölést követelnek. Cerebrál paralízisem van. Ezek a követelmények kizárnak.
+> - A számítógép már most tud billentyűket átkiosztani, kapcsolni és ismételni. Ezt megtagadni tőlünk döntés.
+> - Az akadálymentességi irányelvek évek óta kérik az átállítható irányítást. A „nem tudtuk” nem mentség.
+>
+> **Azt mondják, nem éri meg. Megérjük, és kérdés nélkül visszavesszük a játékainkat.**
+
+<details>
+<summary><strong>Az igazi változat (káromkodással)</strong></summary>
+
+> **A francba a „nem éri meg” dumával! Minden hatodik ember nem kerekítési hiba, és nem könyörgünk tovább.**
+
+</details>
 
 A Combo ReMapper egy billentyűzet-, egér- és kontrollerbemenet-átalakító olyan emberek számára, akik korlátozottan tudják használni a kezüket. Egyetlen billentyűleütés elvégezheti azt, amihez általában több billentyű, egy lenyomva tartott billentyű vagy gyors ismétlések sorozata kell. Minden játék vagy program saját profilt kap, és egy beépített puskalap emlékeztet rá, melyik billentyű mit csinál.
 
