@@ -1,4 +1,4 @@
-# Combo ReMapper 9.8
+# Combo ReMapper 9.9
 
 **Play and work with fewer keys, fewer fingers and less effort.**
 
@@ -25,7 +25,7 @@ It is a single AutoHotkey v2 script. It has no installer and no extra files to s
 > 
 > Combo ReMapper has two hidden colour themes, **Cyber Red** and **Cyber Yellow**. This is just a fun project. It is **not affiliated with, sponsored by or endorsed by any company or brand**. See [Hidden themes](#hidden-themes).
 
-**Language / Nyelv:** English (this part) | [Magyar](#combo-remapper-98--magyar)
+**Language / Nyelv:** English (this part) | [Magyar](#combo-remapper-99--magyar)
 
 ### Watch the demos
 
@@ -57,7 +57,7 @@ It is a single AutoHotkey v2 script. It has no installer and no extra files to s
 20. [Troubleshooting](#troubleshooting)
 21. [Files the program uses](#files-the-program-uses)
 22. [Hidden themes](#hidden-themes)
-23. [What's new in 9.8](#whats-new-in-98)
+23. [What's new](#whats-new)
 24. [About](#about)
 
 ---
@@ -96,15 +96,15 @@ The program was written by a handicapped player for exactly this use, and every 
 
 - Windows 10 or 11.
 - [AutoHotkey v2](https://www.autohotkey.com/) (v2 only, not v1).
-- The script `Combo_ReMapper_9_8.ahk`.
+- The script `Combo_ReMapper_9_9.ahk`.
 
 Run it as Administrator (the default) if the game runs as administrator.
 
 ## Quick start
 
 1. Install AutoHotkey v2.
-2. Put `Combo_ReMapper_9_8.ahk` in its own folder and double-click it. A tray icon appears.
-3. On first start a welcome window offers the **setup wizard**. Press *Open the wizard*.
+2. Put `Combo_ReMapper_9_9.ahk` in its own folder and double-click it. A tray icon appears.
+3. On the very first start you pick your **language** (English, Magyar, or any language file in the `lang` folder). Then a welcome window offers the **setup wizard**. Press *Open the wizard*.
 4. Answer the questions: which hand you use, a profile name, which program is the game, which keys the game already uses, and what you want one key to do.
 5. Press **Create profile**, read the summary, and confirm.
 6. Start the game, press **F1** to see your keys, and play. **F2** (left hand) or **F8** (right hand) turns everything off and on.
@@ -137,12 +137,45 @@ While the remapper is switched **off** (panic key), your keys are not caught at 
 | Mode | What it does |
 | --- | --- |
 | **Hold** | Sends the combo while you hold the trigger, and lets go when you release. |
-| **Toggle** | Press once to hold the keys down, press again to let go. |
+| **Toggle** | Press once to hold the keys down, press again to let go. While it is on, the keys are pressed again every 0.3 seconds so they stay held through loading screens (see [Toggle keep-alive](#toggle-keep-alive)). |
 | **Press** | One quick press of the combo each time. |
 | **Turbo** | Repeats the combo quickly while you hold the trigger. |
 | **TapHold** | A quick tap sends the first key, holding sends the second. |
 | **DblTap** | Two quick presses (within 0.35 seconds) send the combo. |
 | **TglTurbo** | Press once and the combo repeats by itself, press again to stop. Good for auto-click and auto-mash. |
+
+### Toggle keep-alive
+
+A Toggle row presses its keys down once. Some games clear their input when a level loads or a cut-scene plays, and then ignore the key even though Windows still sees it held. From 9.9, while a Toggle is on, the program presses the keys again every 300 ms. A real keyboard does the same when you hold a key down. When the game window changes size or position, it also lets go and presses again once. Mouse buttons are only pressed again in that case, so no extra clicks are sent.
+
+- Change the time in **Advanced Settings -> Toggle refresh (ms)**. 0 switches it off. It is saved with each profile.
+- A custom mode can set its own time and style (see below).
+
+### Custom modes
+
+Every `.ini` file in the `modes` folder next to the script adds one mode to the Mode drop-down. A custom mode runs on one of the built-in engines and changes its settings, so you never edit the script. Open the folder with **tray icon -> More -> Open modes folder**, and restart the program after you add or change a file. The first start creates the folder with three examples and a `_README.txt`.
+
+```ini
+Name=Slow double-tap
+Name_hu=Lassú dupla koppintás
+Engine=doubletap
+DoubleMs=700
+```
+
+| Key | Meaning |
+| --- | --- |
+| `Name` | The name in the drop-down (required). `Name_hu` is the Hungarian name. |
+| `Engine` | `hold`, `toggle`, `press`, `turbo`, `taphold`, `doubletap` or `autoturbo` (required). |
+| `TapMs` | TapHold: a press released within this many ms is a tap (default 250). |
+| `DoubleMs` | DblTap: the time allowed between the two presses (default 350). |
+| `TurboMs` | Turbo and TglTurbo: the default repeat interval (default 60). |
+| `KeepMs` | Toggle: how often the held keys are sent again, in ms. 0 = never. Left out = use the profile setting. |
+| `KeepStyle` | Toggle: `repeat` (send the key-down again, the default) or `repress` (let go and press again). |
+| `Id` | A short id of letters, digits, `-` and `_`. The file name is used if you leave it out. |
+| `Info` | A note for yourself. |
+| `Enabled=0` | Switches the file off without deleting it. |
+
+Save the file as UTF-8. Lines that start with `;` are comments. A profile remembers a custom mode by its id and keeps the built-in engine as a fallback, so a profile shared with someone who does not have your file still works with the normal timing. You can share a mode by sending its `.ini` file.
 
 ## Combo words
 
@@ -206,6 +239,17 @@ Copy these into the combo box.
 
 Long lists are split into columns so everything fits. Rows get their notes from a `Note=` line in the profile file.
 
+### Backups, library and updates
+
+All of these are also in one place: **Settings -> Updates, library and backups...**
+
+- **Backups.** Before a profile file is overwritten, the old version is copied to `profiles\_backups`. The newest 15 of each profile are kept. Tray icon -> More -> **Restore earlier version of this profile...** lists them with date, time and row count. The current version is saved first, so a restore can be undone.
+- **Record combo with timing.** Tick **Auto also records timing** (next to **+ Add Combo**), press a row's **Auto** button, do the action, and press Esc. Keys and the left, right and middle mouse buttons are recorded together with the waits between them. While recording, your keys and clicks are not sent to the game or the program, and the row keys stay switched off. A quick press becomes one word (`e`, `mlc`). A longer press becomes `down:` and `up:` with a wait, such as `down:e,d500,up:e`. It records up to 300 events or 30 seconds, and not mouse movement (use the Insert Mouse Move items for that). Check the result and press **Apply**.
+- **Profile library.** Tray icon -> More -> **Profile library...** lists the profiles in the `profiles` folder of the project on GitHub. Pick one and press **Import**. It is saved as a new profile (an existing profile is never overwritten) and opened. Profiles are plain text, so read one before you use it.
+- **Update check.** About 15 seconds after start, at most once a day, the program asks GitHub for the newest release. If there is a newer version, you get a Windows notice and a line in the status box, never a pop-up window in the middle of a game. Nothing about you or your profiles is sent. Switch it off with tray icon -> More -> **Check for updates at start**, or check by hand with **Check for updates now**.
+- **Network on/off switch.** **Settings -> Updates, library and backups... -> Allow network features** (also in the tray menu under More). Untick it and the program never opens a network connection: no update check and no profile library. These two are the only network features the program has.
+- **Your own source.** Tray icon -> More -> **Update and library source...** points the update check and the profile library at another GitHub project (a fork, or a library of your own). Type it as `owner/name`, then the library folder inside it. Leave a box empty to go back to the default (`onehandmade/combo_remapper` and `profiles`). Only GitHub projects are accepted on purpose. The choice is saved in `remapper_global.ini`.
+
 ## The setup wizard
 
 Open it from **tray icon -> Setup wizard...**. It builds a ready profile:
@@ -228,7 +272,7 @@ Open **Settings** from the tray icon.
 | **Settings -> Controller...** | Controller type and stick settings. The controller is off by default. |
 | **Settings -> Accessibility tools...** | Window key, tremor filter, keyboard mouse and one-button control (see [Accessibility tools](#accessibility-tools)). |
 | **Settings -> Customize...** | Status box: text size, see-through level, background color, and whether it shows the row's name when a row fires (and for how long). Cheat sheet: text size, how long it stays up, colors, position. |
-| **Advanced Settings** | Key and mouse timing, **Auto-detect (sec)** (how long Auto, Set and Bind listen, 3 to 120), "let go of everything when the game loses focus", Run as Administrator, writing the log file, and colors and theme. |
+| **Advanced Settings** | Key and mouse timing, **Auto-detect (sec)** (how long Auto, Set and Bind listen, 3 to 120), **Toggle refresh (ms)** (see [Toggle keep-alive](#toggle-keep-alive)), "let go of everything when the game loses focus", Run as Administrator, writing the log file, and colors and theme. |
 
 Input modes (**Game**, **Classic**, **Hybrid**) change how keys are sent. If a game ignores the keys, try another mode (also in the tray menu).
 
@@ -462,6 +506,7 @@ While the remapper is **off**, only the panic key, the status-box key (`F7`) and
 | Keys do nothing in the game | Check the **Target program** name in Task Manager, run the program as Administrator, or try another input mode. |
 | A key does nothing at all | Another row, the panic key or another hotkey may already use it. **Check Combos** will tell you. |
 | Keys still seem blocked after turning the remapper off | Update to 9.8 or newer. In 9.7 and earlier the keys were still caught while the remapper was off. If it still happens in 9.8, check the status box says *REMAPPER: DISABLED*, then use tray menu -> More -> **Copy diagnostics** and paste the result in an issue. |
+| A toggle stops working after a loading screen or cut-scene | Update to 9.9 or newer. A toggle now presses its keys again every 0.3 seconds. If the game still ignores it, lower **Toggle refresh (ms)** in Advanced Settings, or use a custom mode with `KeepStyle=repress` (see [Custom modes](#custom-modes)). |
 | Timed prompts or short taps are missed | Raise **Extra press time** in Settings. |
 | A held key got stuck | Press the panic key. |
 | A normal left click opens links in a new tab (for example in Chrome) | A Ctrl, Shift or middle button is probably stuck. Press the panic key. Since version 9.6 the program also lets go of stuck modifiers by itself after a moment. If it still happens, use tray menu -> More -> **Copy diagnostics** while it is happening and paste the result in an issue. |
@@ -476,9 +521,11 @@ The program writes errors and what fired to `combo_remapper.log` next to the scr
 
 | File or folder | Purpose |
 | --- | --- |
-| `Combo_ReMapper_9_8.ahk` | The program. |
+| `Combo_ReMapper_9_9.ahk` | The program. |
 | `profiles\` | One `.ini` file per profile or page. |
 | `lang\` | Extra languages as `.po` files, and the exported template. |
+| `profiles\_backups\` | Earlier versions of your profiles (see [Backups, library and updates](#backups-library-and-updates)). |
+| `modes\` | Custom modes, one `.ini` file each (see [Custom modes](#custom-modes)). |
 | `remapper_global.ini` | Program-wide settings such as the language, the look, Run as Administrator and logging. |
 | `combo_remapper.log` | Errors and what fired. Starts a new file after about 250 KB. |
 
@@ -499,7 +546,20 @@ While a cyber theme is on, the status box reads *CYBER MODE: ON* or *CYBER MODE:
 
 > **Just a fun project.** The themes are not affiliated with, sponsored by or endorsed by any company or brand.
 
-## What's new in 9.8
+## What's new
+
+### 9.9
+
+- **New: profile backups.** Every profile is copied before it is overwritten, and you can restore an earlier version.
+- **New: record a combo with timing.** Tick Auto also records timing, then press a row's Auto button
+- **New: profile library.** Import ready-made profiles from the project on GitHub.
+- **New: update check.** Once a day the program looks for a newer release. You can switch it off. See [Backups, library and updates](#backups-library-and-updates).
+- **New: your own update and library source** (any GitHub project), and a `CODE_DOCUMENTATION.txt` file that explains how the script is built.
+- **Fixed: Toggle keys stopped working after a loading screen or cut-scene.** A toggle now presses its keys again every 300 ms while it is on, and lets go and presses again once when the game window changes size or position. See [Toggle keep-alive](#toggle-keep-alive).
+- **New: custom modes.** Add your own modes with a small `.ini` file in the `modes` folder, without editing the script. See [Custom modes](#custom-modes).
+- **New:** Advanced Settings -> **Toggle refresh (ms)**, and tray menu -> More -> **Open modes folder**.
+
+### 9.8
 
 **Fixed: turning the remapper off did not free the keys.** In 9.7 and earlier, switching the remapper off with the panic key only made the keys do nothing: the program still caught every trigger key and then threw the press away, so the game never got it and the keys looked locked.
 
@@ -521,7 +581,7 @@ This program was written with the help of AI (Claude, made by Anthropic). Dani c
 
 ---
 
-# Combo ReMapper 9.8 – Magyar
+# Combo ReMapper 9.9 – Magyar
 
 **Játssz és dolgozz kevesebb billentyűvel, kevesebb ujjal és kevesebb erőfeszítéssel.**
 
@@ -548,7 +608,7 @@ Egyetlen AutoHotkey v2 szkript. Nincs telepítője, és semmilyen további fájl
 > 
 > A Combo ReMapper-ben két rejtett színtéma van, a **Cyber Red** és a **Cyber Yellow**. Ez csak egy szórakoztató projekt. **Semmilyen céggel vagy márkával nem áll kapcsolatban, egyikük sem szponzorálja vagy támogatja.** Lásd: [Rejtett témák](#rejtett-t%C3%A9m%C3%A1k).
 
-**Language / Nyelv:** [English](#combo-remapper-98) | Magyar (ez a rész)
+**Language / Nyelv:** [English](#combo-remapper-99) | Magyar (ez a rész)
 
 ### Nézd meg a bemutatókat
 
@@ -580,7 +640,7 @@ Egyetlen AutoHotkey v2 szkript. Nincs telepítője, és semmilyen további fájl
 20. [Hibaelhárítás](#hibaelh%C3%A1r%C3%ADt%C3%A1s)
 21. [A program által használt fájlok](#a-program-%C3%A1ltal-haszn%C3%A1lt-f%C3%A1jlok)
 22. [Rejtett témák](#rejtett-t%C3%A9m%C3%A1k)
-23. [Újdonságok a 9.8-ban](#%C3%BAjdons%C3%A1gok-a-98-ban)
+23. [Újdonságok](#%C3%BAjdons%C3%A1gok)
 24. [Névjegy](#n%C3%A9vjegy)
 
 ---
@@ -619,15 +679,15 @@ A programot egy mozgássérült játékos írta pontosan erre a célra, és mind
 
 - Windows 10 vagy 11.
 - [AutoHotkey v2](https://www.autohotkey.com/) (csak v2, a v1 nem jó).
-- A `Combo_ReMapper_9_8.ahk` szkript.
+- A `Combo_ReMapper_9_9.ahk` szkript.
 
 Futtasd rendszergazdaként (ez az alapértelmezés), ha a játék rendszergazdaként fut.
 
 ## Gyors kezdés
 
 1. Telepítsd az AutoHotkey v2-t.
-2. Tedd a `Combo_ReMapper_9_8.ahk` fájlt egy saját mappába, és kattints rá duplán. Megjelenik egy tálcaikon.
-3. Az első indításkor egy üdvözlőablak felajánlja a **beállítási varázslót**. Nyomd meg a *Varázsló megnyitása* gombot.
+2. Tedd a `Combo_ReMapper_9_9.ahk` fájlt egy saját mappába, és kattints rá duplán. Megjelenik egy tálcaikon.
+3. Az első indításkor előbb kiválasztod a **nyelvet** (angol, magyar, vagy a `lang` mappa bármelyik nyelvfájlja). Utána egy üdvözlőablak felajánlja a **beállítási varázslót**. Nyomd meg a *Varázsló megnyitása* gombot.
 4. Válaszolj a kérdésekre: melyik kezedet használod, mi legyen a profil neve, melyik program a játék, mely billentyűket használja már a játék, és mit szeretnél, hogy egy billentyű csináljon.
 5. Nyomd meg a **Profil létrehozása** gombot, olvasd el az összefoglalót, és erősítsd meg.
 6. Indítsd el a játékot, nyomd meg az **F1** billentyűt a billentyűid megtekintéséhez, és játssz. Az **F2** (bal kéz) vagy az **F8** (jobb kéz) mindent ki- és bekapcsol.
@@ -662,12 +722,45 @@ A programban a módok nevei magyarul jelennek meg (Tartás, Kapcsoló, Lenyomás
 | Mód | Mit csinál |
 | --- | --- |
 | **Hold** (Tartás) | Elküldi a kombót, amíg nyomva tartod a kiváltót, és elengedi, amikor felengeded. |
-| **Toggle** (Kapcsoló) | Egyszer megnyomod, hogy lenyomva tartsa a billentyűket, még egyszer, hogy elengedje. |
+| **Toggle** (Kapcsoló) | Egyszer megnyomod, hogy lenyomva tartsa a billentyűket, még egyszer, hogy elengedje. Amíg be van kapcsolva, 0,3 másodpercenként újra megnyomja a billentyűket, így töltőképernyőkön át is nyomva maradnak (lásd: [Kapcsoló frissítése](#kapcsol%C3%B3-friss%C3%ADt%C3%A9se)). |
 | **Press** (Lenyomás) | A kombó egy gyors leütése minden alkalommal. |
 | **Turbo** (Turbó) | Gyorsan ismétli a kombót, amíg nyomva tartod a kiváltót. |
 | **TapHold** (Kopp/Tart) | Egy gyors koppintás az első billentyűt küldi, a tartás a másodikat. |
 | **DblTap** (Dupla) | Két gyors leütés (0,35 másodpercen belül) elküldi a kombót. |
 | **TglTurbo** (Auto-turbó) | Egyszer megnyomod, és a kombó magától ismétlődik, még egyszer megnyomod, és leáll. Jó automatikus kattintáshoz és automatikus nyomkodáshoz. |
+
+### Kapcsoló frissítése
+
+Egy Toggle sor egyszer nyomja le a billentyűit. Egyes játékok törlik a bemenetüket, amikor betöltenek egy pályát vagy lejátszanak egy átvezető jelenetet, és utána akkor is figyelmen kívül hagyják a billentyűt, ha a Windows szerint még le van nyomva. A 9.9-től, amíg egy Toggle be van kapcsolva, a program 300 ezredmásodpercenként újra megnyomja a billentyűket. Egy valódi billentyűzet is ezt teszi, ha nyomva tartasz egy billentyűt. Ha a játék ablakának mérete vagy helye megváltozik, egyszer el is engedi, majd újra megnyomja őket. Az egérgombokat csak ilyenkor nyomja meg újra, így nem kerül elküldésre felesleges kattintás.
+
+- Az időt a **Speciális beállítások -> Kapcs. frissítés (ms)** mezőben változtathatod. A 0 kikapcsolja. Profilonként mentődik.
+- Egy egyéni mód saját időt és stílust is megadhat (lásd lent).
+
+### Egyéni módok
+
+A szkript melletti `modes` mappa minden `.ini` fájlja egy módot ad a Mód legördülő listához. Az egyéni mód a beépített motorok egyikén fut, és annak beállításait változtatja meg, így soha nem kell a szkriptet szerkesztened. A mappát a **tálcaikon -> Továbbiak -> Módok mappájának megnyitása** menüpontból nyithatod meg, és egy fájl hozzáadása vagy módosítása után újra kell indítanod a programot. Az első indításkor a program létrehozza a mappát három példával és egy `_README.txt` fájllal.
+
+```ini
+Name=Slow double-tap
+Name_hu=Lassú dupla koppintás
+Engine=doubletap
+DoubleMs=700
+```
+
+| Kulcs | Jelentés |
+| --- | --- |
+| `Name` | A név a legördülő listában (kötelező). A `Name_hu` a magyar név. |
+| `Engine` | `hold`, `toggle`, `press`, `turbo`, `taphold`, `doubletap` vagy `autoturbo` (kötelező). |
+| `TapMs` | TapHold: az ennyi ezredmásodpercen belül felengedett leütés koppintás (alapból 250). |
+| `DoubleMs` | DblTap: a két leütés között megengedett idő (alapból 350). |
+| `TurboMs` | Turbo és TglTurbo: az alapértelmezett ismétlési időköz (alapból 60). |
+| `KeepMs` | Toggle: milyen gyakran küldi újra a tartott billentyűket, ezredmásodpercben. 0 = soha. Ha kimarad, a profil beállítását használja. |
+| `KeepStyle` | Toggle: `repeat` (újra elküldi a lenyomást, ez az alapértelmezés) vagy `repress` (elengedi, majd újra megnyomja). |
+| `Id` | Rövid azonosító betűkből, számjegyekből, `-` és `_` jelekből. Ha kimarad, a fájl nevét használja. |
+| `Info` | Megjegyzés magadnak. |
+| `Enabled=0` | Törlés nélkül kikapcsolja a fájlt. |
+
+Mentsd a fájlt UTF-8 kódolással. A `;` jellel kezdődő sorok megjegyzések. A profil az egyéni módot az azonosítójával jegyzi meg, tartaléknak pedig megtartja a beépített motort, így egy olyannak megosztott profil is működik, akinek nincs meg a fájlod, a szokásos időzítéssel. Egy módot úgy oszthatsz meg, hogy elküldöd az `.ini` fájlját.
 
 ## Kombószavak
 
@@ -731,6 +824,17 @@ Másold ezeket a kombómezőbe.
 
 A hosszú listákat oszlopokra osztja, hogy minden elférjen. A sorok megjegyzései a profilfájl `Note=` soraiból származnak.
 
+### Biztonsági mentések, profiltár és frissítések
+
+Mindez egy helyen is elérhető: **Beállítások -> Frissítések, profiltár és mentések...**
+
+- **Biztonsági mentések.** Mielőtt egy profilfájlt felülír, a program a régi változatot a `profiles\_backups` mappába másolja. Profilonként a legújabb 15 marad meg. A tálcaikon -> Továbbiak -> **Profil korábbi verziójának visszaállítása...** dátummal, idővel és sorszámmal listázza őket. A jelenlegi változatot előbb elmenti, így a visszaállítás visszavonható.
+- **Kombó rögzítése időzítéssel.** Pipáld be az **Az Auto az időzítést is rögzíti** négyzetet (a **+ Kombó hozzáadása** mellett), nyomd meg egy sor **Auto** gombját, végezd el a műveletet, és nyomd meg az Esc billentyűt. Felvétel közben a billentyűid és kattintásaid nem kerülnek elküldésre a játéknak vagy a programnak, és a sorok billentyűi ki vannak kapcsolva. A billentyűket és a bal, jobb és középső egérgombot a közöttük lévő várakozásokkal együtt rögzíti. Egy gyors leütés egy szó lesz (`e`, `mlc`). Egy hosszabb nyomás `down:` és `up:` lesz várakozással, például `down:e,d500,up:e`. Legfeljebb 300 eseményt vagy 30 másodpercet rögzít, az egérmozgást nem (arra használd a Beszúrás egérmozgás menüpontokat). Ellenőrizd az eredményt, és nyomd meg az **Alkalmaz** gombot.
+- **Profiltár.** A tálcaikon -> Továbbiak -> **Profiltár...** a projekt GitHubon lévő `profiles` mappájának profiljait listázza. Válassz egyet, és nyomd meg az **Importálás** gombot. Új profilként menti (meglévő profilt soha nem ír felül), és megnyitja. A profilok egyszerű szöveges fájlok, ezért használat előtt olvasd el őket.
+- **Frissítések keresése.** Indítás után kb. 15 másodperccel, naponta legfeljebb egyszer a program megkérdezi a GitHubot a legújabb kiadásról. Ha van újabb verzió, Windows-értesítést és egy sort kapsz az állapotdobozban, soha nem egy felugró ablakot egy játék közepén. Rólad és a profiljaidról semmi nem kerül elküldésre. Kikapcsolható a tálcaikon -> Továbbiak -> **Frissítések keresése indításkor** menüponttal, vagy kézzel is kereshetsz a **Frissítések keresése most** paranccsal.
+- **Hálózat ki/be.** **Beállítások -> Frissítések, profiltár és mentések... -> Hálózati funkciók engedélyezése** (a tálcamenüben is, a Továbbiak alatt). Ha kikapcsolod, a program soha nem nyit hálózati kapcsolatot: nincs frissítéskeresés és profiltár. Ez a két hálózati funkciója van a programnak.
+- **Saját forrás.** A tálcaikon -> Továbbiak -> **Frissítési és profiltár-forrás...** egy másik GitHub-projektre (egy forkra vagy a saját tárodra) állítja át a frissítéskeresést és a profiltárat. Add meg `tulajdonos/név` alakban, majd a tár mappáját a projekten belül. Hagyd üresen a mezőt az alapértelmezéshez való visszatéréshez (`onehandmade/combo_remapper` és `profiles`). Szándékosan csak GitHub-projektet fogad el. A választás a `remapper_global.ini` fájlba mentődik.
+
 ## A beállítási varázsló
 
 Nyisd meg a **tálcaikon -> Beállítási varázsló...** menüből. Kész profilt készít:
@@ -753,7 +857,7 @@ Nyisd meg a **Beállításokat** a tálcaikonról.
 | **Beállítások -> Kontroller...** | Kontrollertípus és karbeállítások. A kontroller alapból ki van kapcsolva. |
 | **Beállítások -> Kisegítő eszközök...** | Ablakbillentyű, remegésszűrő, billentyűzetes egér és egygombos vezérlés (lásd: [Kisegítő eszközök](#kiseg%C3%ADt%C5%91-eszk%C3%B6z%C3%B6k)). |
 | **Beállítások -> Testreszabás...** | Állapotdoboz: szövegméret, átlátszóság, háttérszín, és hogy megmutassa-e a sor nevét, amikor egy sor lefut (és meddig). Puskalap: szövegméret, meddig marad fent, színek, pozíció. |
-| **Speciális beállítások** | Billentyű- és egéridőzítés, **Automatikus érzékelés (mp)** (meddig figyel az Auto, a Vál. és az Auto gomb (automata gomb választás), 3-tól 120-ig), „engedj el mindent, ha a játék elveszti a fókuszt", Futtatás rendszergazdaként, a naplófájl írása, valamint színek és téma. |
+| **Speciális beállítások** | Billentyű- és egéridőzítés, **Kapcs. frissítés (ms)** (lásd: [Kapcsoló frissítése](#kapcsol%C3%B3-friss%C3%ADt%C3%A9se)), **Automatikus érzékelés (mp)** (meddig figyel az Auto, a Vál. és az Auto gomb (automata gomb választás), 3-tól 120-ig), „engedj el mindent, ha a játék elveszti a fókuszt", Futtatás rendszergazdaként, a naplófájl írása, valamint színek és téma. |
 
 A bemeneti módok (**Játék**, **Klasszikus**, **Hibrid**) a billentyűk küldésének módját változtatják. Ha egy játék nem veszi figyelembe a billentyűket, próbálj ki másik módot (a tálcamenüben is megtalálod).
 
@@ -987,6 +1091,7 @@ Amíg az átalakító **ki van kapcsolva**, csak a vészleállító billentyű, 
 | A billentyűk nem csinálnak semmit a játékban | Ellenőrizd a **Célprogram** nevét a Feladatkezelőben, futtasd a programot rendszergazdaként, vagy próbálj ki másik bemeneti módot. |
 | Egy billentyű egyáltalán nem csinál semmit | Lehet, hogy egy másik sor, a vészleállító billentyű vagy egy másik gyorsbillentyű már használja. A **Kombók ellenőrzése** megmondja. |
 | A billentyűk az átalakító kikapcsolása után is blokkoltnak tűnnek | Frissíts a 9.8-as vagy újabb verzióra. A 9.7-es és korábbi verziókban a billentyűket kikapcsolt átalakítónál is elfogta a program. Ha a 9.8-ban is előfordul, nézd meg, hogy az állapotdoboz a *REMAPPER: DISABLED* feliratot mutatja-e, majd használd a tálcamenü -> Továbbiak -> **Diagnosztika másolása** pontot, és illeszd be az eredményt egy hibajelentésbe. |
+| Egy kapcsoló nem működik töltőképernyő vagy átvezető jelenet után | Frissíts a 9.9-es vagy újabb verzióra. A kapcsoló most 0,3 másodpercenként újra megnyomja a billentyűit. Ha a játék így is figyelmen kívül hagyja, csökkentsd a **Kapcs. frissítés (ms)** értékét a Speciális beállításokban, vagy használj egyéni módot `KeepStyle=repress` beállítással (lásd: [Egyéni módok](#egy%C3%A9ni-m%C3%B3dok)). |
 | Az időzített kérések vagy a rövid koppintások kimaradnak | Növeld az **Extra leütési időt** a Beállításokban. |
 | Egy lenyomva tartott billentyű beragadt | Nyomd meg a vészleállító billentyűt. |
 | Egy sima bal kattintás új lapon nyit meg hivatkozásokat (például Chrome-ban) | Valószínűleg beragadt egy Ctrl, Shift vagy a középső gomb. Nyomd meg a vészleállító billentyűt. A 9.6-os verzió óta a program magától is elengedi a beragadt módosítókat egy pillanat után. Ha mégis előfordul, használd a tálcamenü -> Továbbiak -> **Diagnosztika másolása** pontot, amíg történik, és illeszd be az eredményt egy hibajelentésbe. |
@@ -1001,9 +1106,11 @@ A program a hibákat és azt, hogy mi futott le, a szkript melletti `combo_remap
 
 | Fájl vagy mappa | Cél |
 | --- | --- |
-| `Combo_ReMapper_9_8.ahk` | A program. |
+| `Combo_ReMapper_9_9.ahk` | A program. |
 | `profiles\` | Profilonként vagy lapként egy `.ini` fájl. |
 | `lang\` | További nyelvek `.po` fájlként, és az exportált sablon. |
+| `profiles\_backups\` | A profiljaid korábbi változatai (lásd: [Biztonsági mentések, profiltár és frissítések](#biztons%C3%A1gi-ment%C3%A9sek-profilt%C3%A1r-%C3%A9s-friss%C3%ADt%C3%A9sek)). |
+| `modes\` | Egyéni módok, egy `.ini` fájl módonként (lásd: [Egyéni módok](#egy%C3%A9ni-m%C3%B3dok)). |
 | `remapper_global.ini` | Az egész programra érvényes beállítások, például a nyelv, a megjelenés, a Futtatás rendszergazdaként és a naplózás. |
 | `combo_remapper.log` | Hibák és hogy mi futott le. Körülbelül 250 KB után új fájlt kezd. |
 
@@ -1024,7 +1131,20 @@ Amíg valamelyik kiber téma be van kapcsolva, az állapotdoboz a téma színeiv
 
 > **Ez csak egy szórakoztató projekt.** A témák semmilyen céggel vagy márkával nem állnak kapcsolatban, egyikük sem szponzorálja vagy támogatja őket.
 
-## Újdonságok a 9.8-ban
+## Újdonságok
+
+### 9.9
+
+- **Új: profilok biztonsági mentése.** Minden profilt lemásol a program, mielőtt felülírná, és visszaállíthatsz egy korábbi változatot.
+- **Új: kombó rögzítése időzítéssel.** Pipáld be az Az Auto az időzítést is rögzíti négyzetet, majd nyomd meg egy sor Auto gombját
+- **Új: profiltár.** Kész profilokat importálhatsz a projektből a GitHubról.
+- **Új: frissítések keresése.** A program naponta egyszer megnézi, van-e újabb kiadás. Kikapcsolható. Lásd: [Biztonsági mentések, profiltár és frissítések](#biztons%C3%A1gi-ment%C3%A9sek-profilt%C3%A1r-%C3%A9s-friss%C3%ADt%C3%A9sek).
+- **Új: saját frissítési és profiltár-forrás** (bármely GitHub-projekt), valamint egy `CODE_DOCUMENTATION.txt` fájl, amely elmagyarázza, hogyan épül fel a szkript.
+- **Javítva: a Toggle billentyűk nem működtek töltőképernyő vagy átvezető jelenet után.** A kapcsoló most 300 ezredmásodpercenként újra megnyomja a billentyűit, amíg be van kapcsolva, és egyszer elengedi, majd újra megnyomja őket, amikor a játék ablakának mérete vagy helye megváltozik. Lásd: [Kapcsoló frissítése](#kapcsol%C3%B3-friss%C3%ADt%C3%A9se).
+- **Új: egyéni módok.** Saját módokat adhatsz hozzá egy kis `.ini` fájllal a `modes` mappában, a szkript szerkesztése nélkül. Lásd: [Egyéni módok](#egy%C3%A9ni-m%C3%B3dok).
+- **Új:** Speciális beállítások -> **Kapcs. frissítés (ms)**, és tálcamenü -> Továbbiak -> **Módok mappájának megnyitása**.
+
+### 9.8
 
 **Javítva: az átalakító kikapcsolása nem szabadította fel a billentyűket.** A 9.7-es és korábbi verziókban az átalakító kikapcsolása a vészleállító billentyűvel csak azt érte el, hogy a billentyűk nem csináltak semmit: a program minden kiváltóbillentyűt még mindig elfogott, majd eldobta a leütést, így a játék nem kapta meg, és a billentyűk zároltnak tűntek.
 

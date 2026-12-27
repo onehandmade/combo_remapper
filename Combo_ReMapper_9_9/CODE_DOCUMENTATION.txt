@@ -1,0 +1,263 @@
+COMBO REMAPPER 9.9 - CODE DOCUMENTATION
+========================================
+
+This file explains how Combo_ReMapper_9_9.ahk is built, so that someone new
+(or you, months from now) can find things and change them safely.
+
+Written by an AI (Claude) together with the author, Dani, from the script itself.
+Function names below were checked against the script. Line numbers change with every
+edit, so look things up by name. Search for the function name or for the section header
+comment that looks like "; ---- NAME ----".
+
+Nobody has been able to run every part of the script in automated tests. Treat this as a
+map, and test every change on a real Windows machine (see section 12).
+
+
+1. THE BASICS
+-------------
+- One file, AutoHotkey v2 (not v1). About 8,800 lines. No installer.
+- Windows 10/11. Runs as administrator by default (games started as admin ignore input
+  from a normal program).
+- Saved as UTF-8 with a BOM and Windows (CRLF) line endings.
+- Fixed header sections in order: where files are kept, run-as-admin, About name, language,
+  global state, themes, profile folder, helpers, input layer, then everything else.
+- Many parts are marked with BEGIN/END comments (AUTO PROFILE BLOCK, COMBO CHECK BLOCK,
+  HOVER TIPS BLOCK, CONTROLLER TEST BLOCK, HELP BLOCK, STARTER PROFILES BLOCK,
+  SCROLLABLE GUI BLOCK, XINPUT BLOCK). Keep these markers when you edit.
+
+
+2. FILES AND FOLDERS
+--------------------
+Next to the script (or in %AppData%\ComboReMapper when the script's folder cannot be
+written to; the variable is dataDir):
+
+  profiles\                One .ini file per profile. profilesDir.
+  profiles\_backups\       Earlier versions of profiles (9.9).
+  modes\                   Custom mode files, one .ini each (9.9).
+  lang\                    Extra languages as .po files, and template.po.
+  remapper_global.ini      Program-wide settings (globalSettingsFile).
+  combo_remapper.log       Event log. Starts a new file at about 250 KB (LogEvent).
+
+
+3. HOW A KEY PRESS BECOMES AN ACTION
+------------------------------------
+1. Startup registers one AutoHotkey hotkey per row trigger: RegisterRowHotkeys().
+   Triggers are registered with a "*" prefix so they fire with any modifier held.
+   The same function is a no-op while the remapper is off (9.8), so every key goes to
+   the game untouched. Other registration functions: RegisterScrollHotkey,
+   RegisterPanicHotkey, RegisterOsdHotkey, RegisterYLockHotkey, RegisterExtraHotkeys
+   (page and cheat-sheet keys), AccessRegisterKeys (keyboard mouse, one-button, window
+   key). ApplyEnabledHotkeys() calls them all after the remapper is switched on or off.
+2. When a trigger is pressed, HandlePress() runs. It looks at row.mode and does the
+   mode's work. HandleRelease() handles the release side (Hold, Turbo, TapHold).
+3. The combo is a list of words. ParseKeyList() splits the text. Word classifiers:
+   IsMouseActionToken (mlc, mwd5, m10,-5 ...), IsMacroToken (burst:, alt:, hold:),
+   IsKeyHoldToken (down:/up:), IsHoldMotionToken (mh), IsPauseToken (d150).
+4. ExecuteComboSequence() walks the words in order. RunBurst() does burst/alt/hold.
+   Mouse words go to RunMouseToken(), mouse buttons to MouseButtonEvent().
+5. Keys are pressed with GameKeyDown() and GameKeyUp(), which call SendKeyByMode().
+   The "input mode" (compatMode: Game, Classic, Hybrid) decides how keys are sent
+   (CompatModeNames, SetCompatMode).
+6. Everything that is held is remembered (heldCombos, toggleActive, turboTimers,
+   mouseHeld, sentDown) so ReleaseAllHeldCombos() can let go of it all.
+
+
+4. THE ROW MODES
+----------------
+Built-in engines (row.mode): hold, toggle, press, turbo, taphold, doubletap, autoturbo.
+In the window they are called Hold, Toggle, Press, Turbo, TapHold, DblTap, TglTurbo.
+
+Row object (one per profile row):
+  id, trigger, keys (array), mode, modeId, enabled, turboMs, note
+
+Toggle keep-alive (9.9): a Toggle presses keys down once; some games clear their input
+on a loading screen. While a toggle is ON, ToggleKeepAliveTick() (timer, 100 ms
+resolution) sends the key-down again every ToggleKeepInterval(row) ms (default
+toggleKeepMs = 300) with ToggleKeepRow(). Mouse buttons are only re-pressed on a clean
+re-press, which also happens once when the game window changes size or position.
+
+Custom modes (9.9): modes\*.ini give a name and settings to a built-in engine.
+LoadCustomModes() reads them at startup. A custom mode keeps row.mode = its engine
+and sets row.modeId = its id. Engine settings are read at use with RowModeParam()
+(tapMs, doubleMs) and EffectiveTurboMs(). The dropdown index is ModeDropdownIndex().
+
+Mode file keys (UTF-8, key=value lines, ";" or "#" comments):
+  Name, Name_hu, Info, Info_hu, Id, Engine (required), TapMs, DoubleMs, TurboMs,
+  KeepMs, KeepStyle (repeat|repress), Enabled=0
+
+Adding a NEW built-in engine means touching every place that lists modes:
+  - the mode dropdown build in the main window and the label lists (LangMode, the
+    "static labels" maps near CheatModeLabel),
+  - the dropdown <-> row mapping (SyncBoxesToRows, ModeDropdownIndex),
+  - the mode check when a row is loaded (LoadState) and the cheat-sheet row loader,
+  - HandlePress / HandleRelease,
+  - CheatDescribe and CheatModeLabelRow (cheat sheet text),
+  - Check Combos, the Help text, and the Hungarian sheet.
+
+
+5. FILE FORMATS
+---------------
+Profile (profiles\NAME.ini):
+  [Meta]      RowCount, ScrollKey, PanicKey, CheatKey, LayerKey, LayerPrevKey,
+              LayerProfile, TargetExe
+  [Settings]  CompatMode, SoundAlerts, PressExtraMs, ControllerEnabled, PadType,
+              PadMouseStick, AutoDetectSecs, ReleaseOnBlur, ToggleKeepAliveMs,
+              OsdX, OsdY and more (SaveStateToINI is the
+              full list)
+  [RowN]      Trigger, Combo, Note, Mode, ModeEngine (only for custom modes),
+              Enabled, TurboMs
+  Profiles are read with IniRead/IniWrite. See pitfall 3 (encoding).
+
+remapper_global.ini, section [Global]:
+  LastProfile, Language, LanguageAsked, WizardOffer, TimedRecording (1/0), NetworkFeatures (1/0),
+  CheckUpdates (1/0), LastUpdateCheck (yyyymmdd), UpdateRepo (owner/name),
+  LibraryFolder, and others such as language, RunAsAdmin and logging.
+
+Export string (ExportProfile / ImportProfile, clipboard):
+  trigger>combo>mode>turbo>enabled[>modeId];  one row per segment.
+  The sixth field is new in 9.9. Older versions ignore it.
+
+
+6. LOAD, SAVE AND PROFILES
+--------------------------
+LoadState() reads the current profile (configFile). SaveStateToINI(file) writes it.
+SwitchProfile() saves the profile you leave, then loads the new one. GotoProfile(name)
+switches by name. GetProfileList() lists profiles/*.ini (the _backups folder is not
+listed because the scan is not recursive).
+
+Backups (9.9): SaveStateToINI() first calls BackupProfileFile(), which copies the
+existing file to profiles\_backups\NAME__yyyymmdd_hhmmss.ini unless it is identical
+to the newest backup, and keeps 15. ShowRestoreBackup() / RestoreProfileBackup() /
+ReloadCurrentProfileFromDisk() restore one; the current file is backed up first.
+
+Pages (layerPages), the cheat sheet and the setup wizard are in the sections
+"KEY CHEAT SHEET + PAGES" and "SETUP WIZARD".
+
+
+7. SAFETY SYSTEMS (do not weaken these)
+---------------------------------------
+- Panic key: RegisterPanicHotkey -> ToggleScript(). Switches everything off or on,
+  ReleaseAllHeldCombos(), and (9.8) frees every remapped key.
+- Focus-loss release: when the target program loses focus, holds are let go
+  (releaseOnBlur; needs a Target program).
+- Stuck-modifier release: lets go of Ctrl/Shift/Alt/middle button after a moment when
+  Windows thinks they are down but the program holds nothing (logged).
+- Exit handler: closing the program releases every key it held.
+- The keyboard mouse, tremor filter and one-button control have their own switches and
+  are cut off by the panic key.
+
+
+8. THE STATUS BOX (OSD)
+-----------------------
+BuildOSD, UpdateOSD, FlashOSD, OsdRunningLines (lists running toggles/turbos),
+WM_LBUTTONDOWN (drag), ToggleOSDOverlay.
+
+
+9. NETWORK FEATURES (9.9)
+--------------------------
+HttpGetAsync(url, onDone): background GET with WinHttp, polled by a timer, so the
+program never freezes. onDone(status, text, error). Only plain GETs are made. Nothing
+about the user or profiles is sent.
+
+- Update check: StartupUpdateCheck (15 s after start, once a day), StartUpdateCheck,
+  OnUpdateResult, VersionNewer. Reads tag_name from
+  https://api.github.com/repos/OWNER/NAME/releases/latest. Automatic checks never show a
+  pop-up (TrayTip and the status box only); manual checks use a message box.
+- Profile library: ShowProfileLibrary(). Lists FOLDER in the repo through the GitHub
+  contents API, downloads the chosen .ini, checks that it contains "[Meta]" and is
+  smaller than 200,000 characters, saves it as a NEW profile (never overwrites) and
+  opens it with GotoProfile(). Files are written as CP1252 (no BOM) so IniRead works.
+- The Settings window has a button "Updates, library and backups..." that opens a small
+  window (toolsGui, built next to the Pages and Controller windows) with all of these.
+- Network switch: NetworkEnabled() / SetNetworkEnabled() (remapper_global.ini, [Global]
+  NetworkFeatures=1/0). HttpGetAsync() refuses to run when it is off, so no code path can
+  connect while it is off. The Settings window and the tray menu have the checkbox.
+- Custom source: SetCustomSource(), LoadSourceSettings(). The repository must look
+  like owner/name and the folder may only use letters, digits, spaces and - _ . /
+  ("..": not allowed). Only GitHub is supported on purpose. Defaults:
+  onehandmade/combo_remapper and profiles.
+
+
+10. RECORDING
+-------------
+- Auto button (StartKeyRecorder): records which keys, mouse buttons, pad buttons were
+  pressed, in order, without timing.
+- Timed recorder (9.9, StartTimedRecorder, BuildTimedCombo; started by the Auto button when
+  "Auto also records timing" is ticked, StartAutoRecorder/TimedRecordingOn): InputHook (no V,
+  so keys are blocked) records key
+  down/up events, a 10 ms timer records the left/middle/right mouse buttons, Esc stops
+  (30 s and 300 events at most). Press+release within 80 ms becomes one word, longer
+  becomes down:/up: with a d<ms> wait before each action. Mouse movement is not recorded.
+- Trigger recorder (StartTriggerRecorder) and CaptureSingleKey pick one key.
+
+
+11. LANGUAGES
+-------------
+- First start (9.9): FirstRunLanguagePicker(), called right after LangLoad() at the top, asks for
+  the language before anything else (so the welcome window and the wizard are already in it).
+  It is skipped when remapper_global.ini already has LanguageAsked or a LastProfile.
+- LangT("English text") returns the translation, or the English text itself. The English
+  text IS the key. If you change an English string, change its Hungarian entry too.
+- LangData_hu() holds the Hungarian map (m["English"] := "Magyar"). New strings from
+  9.9 and 9.9 are added next to each other near "Open modes folder".
+- .po files: LangLoadFile, LangExportTemplate (writes lang\template.po), LangAddFiles.
+- Mode names have their own helper, LangMode().
+- Custom mode names: Name / Name_hu in the mode file (CustomModeName()).
+- Long help texts are built from many short LangT lines (see HELP BLOCK).
+
+
+12. PITFALLS (learned the hard way)
+-----------------------------------
+1. A semicolon after a space or tab starts a comment, even inside a quoted string.
+   "a ;b" breaks the line and gives "Missing """. Build it with Chr(59) or reword.
+2. "default" is a keyword (switch statement). Do not use it as a variable or parameter
+   name.
+3. IniRead / IniWrite read ANSI or UTF-16 files, not UTF-8. Keep profile files ASCII or
+   write them without a BOM. Files read with FileRead ("UTF-8") are fine (mode files).
+4. Nested functions can read and change the outer function's variables. Define them
+   BEFORE the code that uses them (the code in this script does) so there is no doubt.
+   Nested names are local to the outer function.
+5. Map keys are case-sensitive. Mode ids are lower-cased everywhere on purpose.
+6. In string concatenation write "x" . (a + b) . "y". Do not put a parenthesis directly
+   after a string.
+7. Never resend mouse buttons as a keep-alive: a repeated mouse-down can count as a new
+   click. Only a clean up/down re-press.
+8. Do not show modal pop-ups from timers: they can land on top of a game.
+9. SetTimer with a negative period runs once.
+10. Keep the BOM and CRLF line endings when editing the file.
+11. While recording, recorderActive is true. RegisterRowHotkeys() and EditSafetyTick() must
+    not switch the row keys on then, or the user's key presses fire the macros (9.9 bug).
+12. The text of a normal check box cannot be coloured by the theme (it stays black). For a
+    label that must be readable in dark themes use a separate Text control (see the
+    "Auto also records timing" label) and push it into textControls.
+13. A version bump touches: the header comment, appVersion, the About and "Started"
+    strings, any LangT key that contains the version, README and file names.
+
+
+13. TEST CHECKLIST FOR EVERY CHANGE
+-----------------------------------
+ 1. The script starts with no error, tray icon appears, window opens.
+ 2. Switch profile, add a row, change its mode, Apply, restart: row is still there.
+ 3. Each mode: Hold, Toggle, Press, Turbo, TapHold, DblTap, TglTurbo.
+ 4. Toggle in a game across a loading screen (keep-alive). Try Toggle refresh = 0 too.
+ 5. Panic key: keys are freed, held keys are let go, panic again switches back on.
+ 6. Status box: shows state and running toggles.
+ 7. Custom mode: put a file in modes\, restart, pick it, check it behaves.
+ 8. Backups: save twice, Restore earlier version, check the profile.
+ 9. Recorder: Record combo with timing, run the result, compare.
+10. Profile library and update check with and without internet.
+11. Hungarian: switch language and look for untranslated (English) text.
+12. Try it in a game with the target program empty and with it set.
+
+
+14. WHERE TO CHANGE COMMON THINGS
+---------------------------------
+  New setting:        add the global at the top, read it in LoadState, write it in
+                      SaveStateToINI (add it to BOTH global lists), add a control in the
+                      Settings or Advanced window, copy its value in the save handler,
+                      and add the Hungarian text.
+  New combo word:     the classifiers in "Token classification helpers" and the executor
+                      (RunMouseToken or ExecuteComboSequence), plus Check Combos and docs.
+  New tray item:      BuildTrayMenu (everyday / setup / "More" sub-menu).
+  New hover tip:      HOVER TIPS BLOCK.
+  New theme colors:   Global Themes and the theme code at ApplyTheme.
