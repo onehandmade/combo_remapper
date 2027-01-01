@@ -1,10 +1,24 @@
 # Combo ReMapper 9.10
 
-**Play and work with fewer keys, fewer fingers and less effort.**
+> ### We’re done waiting
+>
+> - About [1.3 billion people, 1 in 6](https://www.who.int/news-room/fact-sheets/detail/disability-and-health), live with a significant disability. We are not a niche.
+> - Games demand several buttons at once, long holds and frantic mashing. My hands have cerebral palsy. Those demands shut me out.
+> - Computers can already remap, toggle and repeat keys. Refusing us that is a choice.
+> - Accessibility guidelines have asked for remappable controls for years. “Nobody knew” is no excuse.
+>
+> **They say it isn’t worth it. We are worth it, and we’re taking our games back without asking.**
+
+<details>
+<summary><strong>True version (swearing)</strong></summary>
+
+> **Fuck “not worth it”. One in six people is not a rounding error, and we’re done begging.**
+
+</details>
 
 Combo ReMapper is a remapper for keyboard, mouse and controller input, built for people who have limited use of their hands. One key press can do what normally takes several keys, a held key or a burst of fast repeats. Every game or program gets its own profile, and a built-in cheat sheet reminds you what each key does.
 
-It is a single AutoHotkey v2 script. It has no installer and no extra files to set up. The program speaks **English and Hungarian**, and you can add your own language.
+It is a single AutoHotkey v2 script, and it also comes as a ready-to-run `Combo_ReMapper_9_10.exe`. It has no installer. The program speaks **English and Hungarian**, and you can add your own language.
 
 > ## ⚠️ AI WARNING — PLEASE READ FIRST
 > 
@@ -96,15 +110,23 @@ The program was written by a handicapped player for exactly this use, and every 
 
 - Windows 10 or 11.
 - [AutoHotkey v2](https://www.autohotkey.com/) (v2 only, not v1).
-- The script `Combo_ReMapper_9_10.ahk`.
+- The script `Combo_ReMapper_9_10.ahk`, **or** the compiled `Combo_ReMapper_9_10.exe`, which does not need AutoHotkey installed.
+
+### The .exe
+
+Double-click `Combo_ReMapper_9_10.exe`. It contains the same script as the `.ahk` file. Keep it in its own folder, next to the `profiles` folder.
+
+Antivirus programs often flag compiled AutoHotkey files, and this one is not signed, so Windows may show a warning. If you are not sure, use the `.ahk` file, which you can read.
+
+To compile it yourself, open **Ahk2Exe** (installed with AutoHotkey), choose `Combo_ReMapper_9_10.ahk` as the source, choose a 64-bit v2 base file and press **Convert**.
 
 Run it as Administrator (the default) if the game runs as administrator.
 
 ## Quick start
 
-1. Install AutoHotkey v2.
-2. Put `Combo_ReMapper_9_10.ahk` in its own folder and double-click it. A tray icon appears.
-3. On first start a welcome window offers the **setup wizard**. Press *Open the wizard*.
+1. Install AutoHotkey v2 (skip this if you use the `.exe`).
+2. Put `Combo_ReMapper_9_10.exe` or `Combo_ReMapper_9_10.ahk` in its own folder and double-click it. A tray icon appears.
+3. On the very first start you pick your **language** (English, Magyar, or any language file in the `lang` folder). Then a welcome window offers the **setup wizard**. Press *Open the wizard*.
 4. Answer the questions: which hand you use, a profile name, which program is the game, which keys the game already uses, and what you want one key to do.
 5. Press **Create profile**, read the summary, and confirm.
 6. Start the game, press **F1** to see your keys, and play. **F2** (left hand) or **F8** (right hand) turns everything off and on.
@@ -241,11 +263,14 @@ Long lists are split into columns so everything fits. Rows get their notes from 
 
 ### Backups, library and updates
 
+All of these are also in one place: **Settings -> Updates, library and backups...**
+
 - **Backups.** Before a profile file is overwritten, the old version is copied to `profiles\_backups`. The newest 15 of each profile are kept. Tray icon -> More -> **Restore earlier version of this profile...** lists them with date, time and row count. The current version is saved first, so a restore can be undone.
-- **Record combo with timing.** Right-click a row -> **Record combo with timing...**, do the action, and press Esc. Keys and the left, right and middle mouse buttons are recorded together with the waits between them. A quick press becomes one word (`e`, `mlc`). A longer press becomes `down:` and `up:` with a wait, such as `down:e,d500,up:e`. It records up to 300 events or 30 seconds, and not mouse movement (use the Insert Mouse Move items for that). Check the result and press **Apply**.
-- **Profile library.** Tray icon -> More -> **Profile library...** lists the profiles in the `profile_library` folder of the project on GitHub. Pick one and press **Import**. It is saved as a new profile (an existing profile is never overwritten) and opened. Profiles are plain text, so read one before you use it.
+- **Record combo with timing.** Tick **Auto also records timing** (next to **+ Add Combo**), press a row's **Auto** button, do the action, and press Esc. Keys and the left, right and middle mouse buttons are recorded together with the waits between them. While recording, your keys and clicks are not sent to the game or the program, and the row keys stay switched off. A quick press becomes one word (`e`, `mlc`). A longer press becomes `down:` and `up:` with a wait, such as `down:e,d500,up:e`. It records up to 300 events or 30 seconds, and not mouse movement (use the Insert Mouse Move items for that). Check the result and press **Apply**.
+- **Profile library.** Tray icon -> More -> **Profile library...** lists the profiles in the `profiles` folder of the project on GitHub. Pick one and press **Import**. It is saved as a new profile (an existing profile is never overwritten) and opened. Profiles are plain text, so read one before you use it.
 - **Update check.** About 15 seconds after start, at most once a day, the program asks GitHub for the newest release. If there is a newer version, you get a Windows notice and a line in the status box, never a pop-up window in the middle of a game. Nothing about you or your profiles is sent. Switch it off with tray icon -> More -> **Check for updates at start**, or check by hand with **Check for updates now**.
-- **Your own source.** Tray icon -> More -> **Update and library source...** points the update check and the profile library at another GitHub project (a fork, or a library of your own). Type it as `owner/name`, then the library folder inside it. Leave a box empty to go back to the default (`onehandmade/combo_remapper` and `profile_library`). Only GitHub projects are accepted on purpose. The choice is saved in `remapper_global.ini`.
+- **Network on/off switch.** **Settings -> Updates, library and backups... -> Allow network features** (also in the tray menu under More). Untick it and the program never opens a network connection: no update check and no profile library. These two are the only network features the program has.
+- **Your own source.** Tray icon -> More -> **Update and library source...** points the update check and the profile library at another GitHub project (a fork, or a library of your own). Type it as `owner/name`, then the library folder inside it. Leave a box empty to go back to the default (`onehandmade/combo_remapper` and `profiles`). Only GitHub projects are accepted on purpose. The choice is saved in `remapper_global.ini`.
 
 ## The setup wizard
 
@@ -268,12 +293,26 @@ Open **Settings** from the tray icon.
 | **Settings -> Pages...** | Next-page key, previous-page key, the list of pages, and the cheat-sheet key. |
 | **Settings -> Controller...** | Controller type and stick settings. The controller is off by default. |
 | **Settings -> Accessibility tools...** | Window key, tremor filter, keyboard mouse and one-button control (see [Accessibility tools](#accessibility-tools)). |
+| **Settings -> Borderless window...** | Make a game window borderless (see [Borderless window](#borderless-window)). |
 | **Settings -> Customize...** | Status box: text size, see-through level, background color, and whether it shows the row's name when a row fires (and for how long). Cheat sheet: text size, how long it stays up, colors, position. |
 | **Advanced Settings** | Key and mouse timing, **Auto-detect (sec)** (how long Auto, Set and Bind listen, 3 to 120), **Toggle refresh (ms)** (see [Toggle keep-alive](#toggle-keep-alive)), "let go of everything when the game loses focus", Run as Administrator, writing the log file, and colors and theme. |
 
 Input modes (**Game**, **Classic**, **Hybrid**) change how keys are sent. If a game ignores the keys, try another mode (also in the tray menu).
 
 Hover over a setting in the Settings window for a short explanation. **Help...** in the tray menu has the full reference inside the program.
+
+## Borderless window
+
+Removes the title bar and frame from a game's window and stretches it over the screen.
+
+1. Start the game. If it is in exclusive fullscreen, set it to **windowed** in the game's video settings.
+2. Open **Settings -> Borderless window...** and pick the game from the list of running programs.
+3. Tick **Borderless game window**, choose the size (whole screen, taskbar visible, or the game's own size centered) and the monitor, then press **Apply**.
+4. Go back to the game. The change happens about a second after no Combo ReMapper window is in front.
+
+The tray menu item **Borderless game window** switches it on and off. The choice is saved per profile. The game picked here does **not** limit where your combos work (that is the **Target program**).
+
+A window that already has no frame is left as it is, and some games redraw at the wrong size. Untick the option or exit the program to get the normal window back.
 
 ## Auto-start with Windows
 
@@ -376,7 +415,6 @@ Open **Settings -> Accessibility tools...** (or the tray menu). The settings are
 Press the **window key** (default `F12`) to bring the Combo ReMapper window in front of the game, and press it again to hide it and return to the game. Double-clicking the tray icon does the same.
 
 - While the window is in front, the row keys are switched off, so you can type into the boxes without anything firing. They switch back on when you return to the game.
-- **Keep it on top of the game while it is open** can be turned off in the same window.
 - The game must run in windowed or borderless mode. A game in exclusive fullscreen can hide any window.
 - Switching away from the game also lets go of held keys and toggles, so nothing stays stuck while you edit (this is the focus-loss safety setting, and it needs a Target program).
 - Closing the window with the X still exits the program. Use the window key to hide it instead.
@@ -483,10 +521,6 @@ While the remapper is **off**, only the panic key, the status-box key (`F7`) and
 
 **The status box** (F7 shows or hides it) shows *REMAPPER: ACTIVE* or *REMAPPER: DISABLED*. Under that line it lists everything that is running by itself, one line each: a dot (●) for a Toggle row that is on, and a double arrow (») for a Turbo or TglTurbo row that is repeating. Each line shows the row's note, or the key and what it sends if it has no note. When a row fires, the box also flashes its name for a moment. You can switch the list off in **Settings -> Customize...** (*List running toggles and turbos in the status box*).
 
-### Status box in fullscreen games
-
-From 9.9 the status box puts itself back on top of other windows once a second, without taking focus, so a game can't push it behind. Two checkboxes in **Settings** control it: **Keep OSD above fullscreen games** and **Show OSD on the game's monitor** (needs a Target program). This works with windowed and borderless-fullscreen games. A game in real **exclusive fullscreen** draws straight to the screen, and no ordinary window can show over it. Switch the game to borderless or windowed fullscreen. If that is not possible, the beep alerts still work.
-
 ---
 
 ## Safety
@@ -523,6 +557,7 @@ The program writes errors and what fired to `combo_remapper.log` next to the scr
 | File or folder | Purpose |
 | --- | --- |
 | `Combo_ReMapper_9_10.ahk` | The program. |
+| `Combo_ReMapper_9_10.exe` | The same program, compiled. |
 | `profiles\` | One `.ini` file per profile or page. |
 | `lang\` | Extra languages as `.po` files, and the exported template. |
 | `profiles\_backups\` | Earlier versions of your profiles (see [Backups, library and updates](#backups-library-and-updates)). |
@@ -551,17 +586,17 @@ While a cyber theme is on, the status box reads *CYBER MODE: ON* or *CYBER MODE:
 
 ### 9.10
 
-- **New: profile backups.** Every profile is copied before it is overwritten, and you can restore an earlier version.
-- **New: record a combo with timing.** Right-click a row -> Record combo with timing...
-- **New: profile library.** Import ready-made profiles from the project on GitHub.
-- **New: update check.** Once a day the program looks for a newer release. You can switch it off. See [Backups, library and updates](#backups-library-and-updates).
-- **New: your own update and library source** (any GitHub project), and a `CODE_DOCUMENTATION.txt` file that explains how the script is built.
+- **New: borderless game window**, with its own game, size and monitor choice. See [Borderless window](#borderless-window).
 
 ### 9.9
 
+- **New: profile backups.** Every profile is copied before it is overwritten, and you can restore an earlier version.
+- **New: record a combo with timing.** Tick Auto also records timing, then press a row's Auto button
+- **New: profile library.** Import ready-made profiles from the project on GitHub.
+- **New: update check.** Once a day the program looks for a newer release. You can switch it off. See [Backups, library and updates](#backups-library-and-updates).
+- **New: your own update and library source** (any GitHub project), and a `CODE_DOCUMENTATION.txt` file that explains how the script is built.
 - **Fixed: Toggle keys stopped working after a loading screen or cut-scene.** A toggle now presses its keys again every 300 ms while it is on, and lets go and presses again once when the game window changes size or position. See [Toggle keep-alive](#toggle-keep-alive).
 - **New: custom modes.** Add your own modes with a small `.ini` file in the `modes` folder, without editing the script. See [Custom modes](#custom-modes).
-- **New:** the status box (OSD) stays on top of fullscreen games, and can follow the game to its monitor. See [Status box in fullscreen games](#status-box-in-fullscreen-games).
 - **New:** Advanced Settings -> **Toggle refresh (ms)**, and tray menu -> More -> **Open modes folder**.
 
 ### 9.8
@@ -588,7 +623,21 @@ This program was written with the help of AI (Claude, made by Anthropic). Dani c
 
 # Combo ReMapper 9.10 – Magyar
 
-**Játssz és dolgozz kevesebb billentyűvel, kevesebb ujjal és kevesebb erőfeszítéssel.**
+> ### Elegünk van a várakozásból
+>
+> - Nagyjából [1,3 milliárd ember, minden hatodik](https://www.who.int/news-room/fact-sheets/detail/disability-and-health), él jelentős egészségi akadállyal. Nem vagyunk réteg.
+> - A játékok egyszerre több gombot, hosszú nyomva tartást és őrült püfölést követelnek. Cerebrál paralízisem van. Ezek a követelmények kizárnak.
+> - A számítógép már most tud billentyűket átkiosztani, kapcsolni és ismételni. Ezt megtagadni tőlünk döntés.
+> - Az akadálymentességi irányelvek évek óta kérik az átállítható irányítást. A „nem tudtuk” nem mentség.
+>
+> **Azt mondják, nem éri meg. Megérjük, és kérdés nélkül visszavesszük a játékainkat.**
+
+<details>
+<summary><strong>Az igazi változat (káromkodással)</strong></summary>
+
+> **A francba a „nem éri meg” dumával! Minden hatodik ember nem kerekítési hiba, és nem könyörgünk tovább.**
+
+</details>
 
 A Combo ReMapper egy billentyűzet-, egér- és kontrollerbemenet-átalakító olyan emberek számára, akik korlátozottan tudják használni a kezüket. Egyetlen billentyűleütés elvégezheti azt, amihez általában több billentyű, egy lenyomva tartott billentyű vagy gyors ismétlések sorozata kell. Minden játék vagy program saját profilt kap, és egy beépített puskalap emlékeztet rá, melyik billentyű mit csinál.
 
@@ -684,15 +733,23 @@ A programot egy mozgássérült játékos írta pontosan erre a célra, és mind
 
 - Windows 10 vagy 11.
 - [AutoHotkey v2](https://www.autohotkey.com/) (csak v2, a v1 nem jó).
-- A `Combo_ReMapper_9_10.ahk` szkript.
+- A `Combo_ReMapper_9_10.ahk` szkript, **vagy** a lefordított `Combo_ReMapper_9_10.exe`, amelyhez nem kell telepített AutoHotkey.
+
+### Az .exe
+
+Kattints duplán a `Combo_ReMapper_9_10.exe` fájlra. Ugyanazt a szkriptet tartalmazza, mint az `.ahk` fájl. Tartsd saját mappában, a `profiles` mappa mellett.
+
+A vírusirtók gyakran megjelölik a lefordított AutoHotkey fájlokat, és ez nincs digitálisan aláírva, ezért a Windows figyelmeztetést mutathat. Ha nem vagy biztos benne, használd az `.ahk` fájlt, amelyet el is olvashatsz.
+
+Ha magad szeretnéd lefordítani, nyisd meg az **Ahk2Exe** programot (az AutoHotkey-jel együtt települ), forrásnak válaszd a `Combo_ReMapper_9_10.ahk` fájlt, válassz 64 bites v2 alapfájlt, és nyomd meg a **Convert** gombot.
 
 Futtasd rendszergazdaként (ez az alapértelmezés), ha a játék rendszergazdaként fut.
 
 ## Gyors kezdés
 
-1. Telepítsd az AutoHotkey v2-t.
-2. Tedd a `Combo_ReMapper_9_10.ahk` fájlt egy saját mappába, és kattints rá duplán. Megjelenik egy tálcaikon.
-3. Az első indításkor egy üdvözlőablak felajánlja a **beállítási varázslót**. Nyomd meg a *Varázsló megnyitása* gombot.
+1. Telepítsd az AutoHotkey v2-t (az `.exe` használatakor ez kihagyható).
+2. Tedd a `Combo_ReMapper_9_10.exe` vagy a `Combo_ReMapper_9_10.ahk` fájlt egy saját mappába, és kattints rá duplán. Megjelenik egy tálcaikon.
+3. Az első indításkor előbb kiválasztod a **nyelvet** (angol, magyar, vagy a `lang` mappa bármelyik nyelvfájlja). Utána egy üdvözlőablak felajánlja a **beállítási varázslót**. Nyomd meg a *Varázsló megnyitása* gombot.
 4. Válaszolj a kérdésekre: melyik kezedet használod, mi legyen a profil neve, melyik program a játék, mely billentyűket használja már a játék, és mit szeretnél, hogy egy billentyű csináljon.
 5. Nyomd meg a **Profil létrehozása** gombot, olvasd el az összefoglalót, és erősítsd meg.
 6. Indítsd el a játékot, nyomd meg az **F1** billentyűt a billentyűid megtekintéséhez, és játssz. Az **F2** (bal kéz) vagy az **F8** (jobb kéz) mindent ki- és bekapcsol.
@@ -831,11 +888,14 @@ A hosszú listákat oszlopokra osztja, hogy minden elférjen. A sorok megjegyzé
 
 ### Biztonsági mentések, profiltár és frissítések
 
+Mindez egy helyen is elérhető: **Beállítások -> Frissítések, profiltár és mentések...**
+
 - **Biztonsági mentések.** Mielőtt egy profilfájlt felülír, a program a régi változatot a `profiles\_backups` mappába másolja. Profilonként a legújabb 15 marad meg. A tálcaikon -> Továbbiak -> **Profil korábbi verziójának visszaállítása...** dátummal, idővel és sorszámmal listázza őket. A jelenlegi változatot előbb elmenti, így a visszaállítás visszavonható.
-- **Kombó rögzítése időzítéssel.** Kattints jobb gombbal egy sorra -> **Kombó rögzítése időzítéssel...**, végezd el a műveletet, és nyomd meg az Esc billentyűt. A billentyűket és a bal, jobb és középső egérgombot a közöttük lévő várakozásokkal együtt rögzíti. Egy gyors leütés egy szó lesz (`e`, `mlc`). Egy hosszabb nyomás `down:` és `up:` lesz várakozással, például `down:e,d500,up:e`. Legfeljebb 300 eseményt vagy 30 másodpercet rögzít, az egérmozgást nem (arra használd a Beszúrás egérmozgás menüpontokat). Ellenőrizd az eredményt, és nyomd meg az **Alkalmaz** gombot.
-- **Profiltár.** A tálcaikon -> Továbbiak -> **Profiltár...** a projekt GitHubon lévő `profile_library` mappájának profiljait listázza. Válassz egyet, és nyomd meg az **Importálás** gombot. Új profilként menti (meglévő profilt soha nem ír felül), és megnyitja. A profilok egyszerű szöveges fájlok, ezért használat előtt olvasd el őket.
+- **Kombó rögzítése időzítéssel.** Pipáld be az **Az Auto az időzítést is rögzíti** négyzetet (a **+ Kombó hozzáadása** mellett), nyomd meg egy sor **Auto** gombját, végezd el a műveletet, és nyomd meg az Esc billentyűt. Felvétel közben a billentyűid és kattintásaid nem kerülnek elküldésre a játéknak vagy a programnak, és a sorok billentyűi ki vannak kapcsolva. A billentyűket és a bal, jobb és középső egérgombot a közöttük lévő várakozásokkal együtt rögzíti. Egy gyors leütés egy szó lesz (`e`, `mlc`). Egy hosszabb nyomás `down:` és `up:` lesz várakozással, például `down:e,d500,up:e`. Legfeljebb 300 eseményt vagy 30 másodpercet rögzít, az egérmozgást nem (arra használd a Beszúrás egérmozgás menüpontokat). Ellenőrizd az eredményt, és nyomd meg az **Alkalmaz** gombot.
+- **Profiltár.** A tálcaikon -> Továbbiak -> **Profiltár...** a projekt GitHubon lévő `profiles` mappájának profiljait listázza. Válassz egyet, és nyomd meg az **Importálás** gombot. Új profilként menti (meglévő profilt soha nem ír felül), és megnyitja. A profilok egyszerű szöveges fájlok, ezért használat előtt olvasd el őket.
 - **Frissítések keresése.** Indítás után kb. 15 másodperccel, naponta legfeljebb egyszer a program megkérdezi a GitHubot a legújabb kiadásról. Ha van újabb verzió, Windows-értesítést és egy sort kapsz az állapotdobozban, soha nem egy felugró ablakot egy játék közepén. Rólad és a profiljaidról semmi nem kerül elküldésre. Kikapcsolható a tálcaikon -> Továbbiak -> **Frissítések keresése indításkor** menüponttal, vagy kézzel is kereshetsz a **Frissítések keresése most** paranccsal.
-- **Saját forrás.** A tálcaikon -> Továbbiak -> **Frissítési és profiltár-forrás...** egy másik GitHub-projektre (egy forkra vagy a saját tárodra) állítja át a frissítéskeresést és a profiltárat. Add meg `tulajdonos/név` alakban, majd a tár mappáját a projekten belül. Hagyd üresen a mezőt az alapértelmezéshez való visszatéréshez (`onehandmade/combo_remapper` és `profile_library`). Szándékosan csak GitHub-projektet fogad el. A választás a `remapper_global.ini` fájlba mentődik.
+- **Hálózat ki/be.** **Beállítások -> Frissítések, profiltár és mentések... -> Hálózati funkciók engedélyezése** (a tálcamenüben is, a Továbbiak alatt). Ha kikapcsolod, a program soha nem nyit hálózati kapcsolatot: nincs frissítéskeresés és profiltár. Ez a két hálózati funkciója van a programnak.
+- **Saját forrás.** A tálcaikon -> Továbbiak -> **Frissítési és profiltár-forrás...** egy másik GitHub-projektre (egy forkra vagy a saját tárodra) állítja át a frissítéskeresést és a profiltárat. Add meg `tulajdonos/név` alakban, majd a tár mappáját a projekten belül. Hagyd üresen a mezőt az alapértelmezéshez való visszatéréshez (`onehandmade/combo_remapper` és `profiles`). Szándékosan csak GitHub-projektet fogad el. A választás a `remapper_global.ini` fájlba mentődik.
 
 ## A beállítási varázsló
 
@@ -858,12 +918,26 @@ Nyisd meg a **Beállításokat** a tálcaikonról.
 | **Beállítások -> Lapok...** | Következő lap billentyű, előző lap billentyű, a lapok listája és a puskalap-billentyű. |
 | **Beállítások -> Kontroller...** | Kontrollertípus és karbeállítások. A kontroller alapból ki van kapcsolva. |
 | **Beállítások -> Kisegítő eszközök...** | Ablakbillentyű, remegésszűrő, billentyűzetes egér és egygombos vezérlés (lásd: [Kisegítő eszközök](#kiseg%C3%ADt%C5%91-eszk%C3%B6z%C3%B6k)). |
+| **Beállítások -> Keret nélküli ablak...** | A játék ablakának keret nélkülivé tétele (lásd: [Keret nélküli ablak](#keret-n%C3%A9lk%C3%BCli-ablak)). |
 | **Beállítások -> Testreszabás...** | Állapotdoboz: szövegméret, átlátszóság, háttérszín, és hogy megmutassa-e a sor nevét, amikor egy sor lefut (és meddig). Puskalap: szövegméret, meddig marad fent, színek, pozíció. |
 | **Speciális beállítások** | Billentyű- és egéridőzítés, **Kapcs. frissítés (ms)** (lásd: [Kapcsoló frissítése](#kapcsol%C3%B3-friss%C3%ADt%C3%A9se)), **Automatikus érzékelés (mp)** (meddig figyel az Auto, a Vál. és az Auto gomb (automata gomb választás), 3-tól 120-ig), „engedj el mindent, ha a játék elveszti a fókuszt", Futtatás rendszergazdaként, a naplófájl írása, valamint színek és téma. |
 
 A bemeneti módok (**Játék**, **Klasszikus**, **Hibrid**) a billentyűk küldésének módját változtatják. Ha egy játék nem veszi figyelembe a billentyűket, próbálj ki másik módot (a tálcamenüben is megtalálod).
 
 Vidd az egeret egy beállítás fölé a Beállítások ablakban egy rövid magyarázatért. A tálcamenü **Súgó...** pontja a program belsejében a teljes leírást tartalmazza.
+
+## Keret nélküli ablak
+
+Eltávolítja a játék ablakának címsorát és keretét, és a képernyőre nyújtja.
+
+1. Indítsd el a játékot. Ha kizárólagos teljes képernyőn fut, állítsd **ablakos** módra a játék videóbeállításaiban.
+2. Nyisd meg a **Beállítások -> Keret nélküli ablak...** ablakot, és válaszd ki a játékot a futó programok listájából.
+3. Pipáld be a **Keret nélküli játékablak** négyzetet, válaszd ki a méretet (teljes képernyő, látható tálca, vagy a játék saját mérete középen) és a monitort, majd nyomd meg az **Alkalmaz** gombot.
+4. Térj vissza a játékhoz. A változás kb. egy másodperccel azután történik meg, hogy nincs Combo ReMapper ablak előtérben.
+
+A tálcamenü **Keret nélküli játékablak** pontja ki- és bekapcsolja. A választás profilonként mentődik. Az itt kiválasztott játék **nem** korlátozza, hol működnek a kombóid (az a **Célprogram**).
+
+A már keret nélküli ablakhoz nem nyúl, és egyes játékok rossz méretben rajzolják újra magukat. A normál ablak visszakapásához vedd ki a pipát, vagy lépj ki a programból.
 
 ## Automatikus indítás a Windowsszal
 
@@ -966,7 +1040,6 @@ Nyisd meg a **Beállítások -> Kisegítő eszközök...** ablakot (vagy a tálc
 Nyomd meg az **ablakbillentyűt** (alapból `F12`), hogy a Combo ReMapper ablaka a játék elé kerüljön, és nyomd meg újra, hogy elrejtse és visszatérj a játékhoz. A tálcaikonra duplán kattintva ugyanez történik.
 
 - Amíg az ablak elöl van, a sorbillentyűk ki vannak kapcsolva, így nyugodtan gépelhetsz a mezőkbe anélkül, hogy bármi elsülne. Amikor visszatérsz a játékhoz, újra bekapcsolnak.
-- A **Maradjon a játék fölött, amíg nyitva van** kikapcsolható ugyanabban az ablakban.
 - A játéknak ablakos vagy szegély nélküli módban kell futnia. Egy kizárólagos teljes képernyős játék bármelyik ablakot elrejtheti.
 - A játékról való elváltás a lenyomva tartott billentyűket és kapcsolókat is elengedi, így szerkesztés közben semmi nem ragad be (ez a fókuszvesztés-biztonsági beállítás, és Célprogramot igényel).
 - Az ablak bezárása az X-szel továbbra is kilép a programból. Az elrejtéshez használd az ablakbillentyűt.
@@ -1073,10 +1146,6 @@ Amíg az átalakító **ki van kapcsolva**, csak a vészleállító billentyű, 
 
 **Az állapotdoboz** (az F7 megjeleníti vagy elrejti) a *REMAPPER: ACTIVE* vagy *REMAPPER: DISABLED* feliratot mutatja. Alatta soronként felsorol mindent, ami magától fut: pontot (●) a bekapcsolt Toggle sorokhoz, és dupla nyilat (») az ismétlődő Turbo vagy TglTurbo sorokhoz. Minden sor a sor megjegyzését mutatja, vagy a billentyűt és azt, hogy mit küld, ha nincs megjegyzése. Amikor egy sor lefut, a doboz egy pillanatra a nevét is felvillantja. A listát kikapcsolhatod a **Beállítások -> Testreszabás...** ablakban (*Az állapotdobozban listázza a futó kapcsolókat és turbókat*).
 
-### Az állapotdoboz teljes képernyős játékokban
-
-A 9.9-től az állapotdoboz másodpercenként visszateszi magát a többi ablak fölé, fókusz átvétele nélkül, így a játék nem tudja mögé tolni. A **Beállításokban** két jelölőnégyzet vezérli: **OSD a teljes képernyős játékok felett** és **OSD a játék monitorán** (Célprogram kell hozzá). Ablakos és szegély nélküli teljes képernyős játékokkal működik. Az igazi, **kizárólagos teljes képernyős** módban futó játék közvetlenül a képernyőre rajzol, és semmilyen hagyományos ablak nem látszik fölötte. Állítsd át a játékot szegély nélküli vagy ablakos teljes képernyőre. Ha ez nem lehetséges, a sípoló riasztások továbbra is működnek.
-
 ---
 
 ## Biztonság
@@ -1113,6 +1182,7 @@ A program a hibákat és azt, hogy mi futott le, a szkript melletti `combo_remap
 | Fájl vagy mappa | Cél |
 | --- | --- |
 | `Combo_ReMapper_9_10.ahk` | A program. |
+| `Combo_ReMapper_9_10.exe` | Ugyanaz a program, lefordítva. |
 | `profiles\` | Profilonként vagy lapként egy `.ini` fájl. |
 | `lang\` | További nyelvek `.po` fájlként, és az exportált sablon. |
 | `profiles\_backups\` | A profiljaid korábbi változatai (lásd: [Biztonsági mentések, profiltár és frissítések](#biztons%C3%A1gi-ment%C3%A9sek-profilt%C3%A1r-%C3%A9s-friss%C3%ADt%C3%A9sek)). |
@@ -1141,17 +1211,17 @@ Amíg valamelyik kiber téma be van kapcsolva, az állapotdoboz a téma színeiv
 
 ### 9.10
 
-- **Új: profilok biztonsági mentése.** Minden profilt lemásol a program, mielőtt felülírná, és visszaállíthatsz egy korábbi változatot.
-- **Új: kombó rögzítése időzítéssel.** Jobb klikk egy soron -> Kombó rögzítése időzítéssel...
-- **Új: profiltár.** Kész profilokat importálhatsz a projektből a GitHubról.
-- **Új: frissítések keresése.** A program naponta egyszer megnézi, van-e újabb kiadás. Kikapcsolható. Lásd: [Biztonsági mentések, profiltár és frissítések](#biztons%C3%A1gi-ment%C3%A9sek-profilt%C3%A1r-%C3%A9s-friss%C3%ADt%C3%A9sek).
-- **Új: saját frissítési és profiltár-forrás** (bármely GitHub-projekt), valamint egy `CODE_DOCUMENTATION.txt` fájl, amely elmagyarázza, hogyan épül fel a szkript.
+- **Új: keret nélküli játékablak**, saját játék-, méret- és monitorválasztással. Lásd: [Keret nélküli ablak](#keret-n%C3%A9lk%C3%BCli-ablak).
 
 ### 9.9
 
+- **Új: profilok biztonsági mentése.** Minden profilt lemásol a program, mielőtt felülírná, és visszaállíthatsz egy korábbi változatot.
+- **Új: kombó rögzítése időzítéssel.** Pipáld be az Az Auto az időzítést is rögzíti négyzetet, majd nyomd meg egy sor Auto gombját
+- **Új: profiltár.** Kész profilokat importálhatsz a projektből a GitHubról.
+- **Új: frissítések keresése.** A program naponta egyszer megnézi, van-e újabb kiadás. Kikapcsolható. Lásd: [Biztonsági mentések, profiltár és frissítések](#biztons%C3%A1gi-ment%C3%A9sek-profilt%C3%A1r-%C3%A9s-friss%C3%ADt%C3%A9sek).
+- **Új: saját frissítési és profiltár-forrás** (bármely GitHub-projekt), valamint egy `CODE_DOCUMENTATION.txt` fájl, amely elmagyarázza, hogyan épül fel a szkript.
 - **Javítva: a Toggle billentyűk nem működtek töltőképernyő vagy átvezető jelenet után.** A kapcsoló most 300 ezredmásodpercenként újra megnyomja a billentyűit, amíg be van kapcsolva, és egyszer elengedi, majd újra megnyomja őket, amikor a játék ablakának mérete vagy helye megváltozik. Lásd: [Kapcsoló frissítése](#kapcsol%C3%B3-friss%C3%ADt%C3%A9se).
 - **Új: egyéni módok.** Saját módokat adhatsz hozzá egy kis `.ini` fájllal a `modes` mappában, a szkript szerkesztése nélkül. Lásd: [Egyéni módok](#egy%C3%A9ni-m%C3%B3dok).
-- **Új:** az állapotdoboz (OSD) a teljes képernyős játékok felett is látszik, és követheti a játékot a monitorára. Lásd: [Az állapotdoboz teljes képernyős játékokban](#az-%C3%A1llapotdoboz-teljes-k%C3%A9perny%C5%91s-j%C3%A1t%C3%A9kokban).
 - **Új:** Speciális beállítások -> **Kapcs. frissítés (ms)**, és tálcamenü -> Továbbiak -> **Módok mappájának megnyitása**.
 
 ### 9.8
